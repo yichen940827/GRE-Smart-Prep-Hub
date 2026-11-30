@@ -417,7 +417,7 @@ const CONFIG = {
   MASON_URL: './assets/GRE_Mason_Full_Database.json',
   GROUPS_URL: './assets/GRE_synonym_groups.json'
 };
-const LS = { M: 'GRE_MISTAKES_V2', V: 'GRE_MYVOCAB', MODEL: 'GRE_MODEL', CUSTOM: 'GRE_CUSTOM_MODEL', KEY: 'GRE_KEY_gemini' };
+const LS = { M: 'GRE_MISTAKES_V2', V: 'GRE_MYVOCAB', MODEL: 'GRE_MODEL', CUSTOM: 'GRE_CUSTOM_MODEL', KEY: 'GRE_KEY_gemini', GROQ: 'GRE_KEY_groq', GROQ_MODEL: 'GRE_GROQ_MODEL', CACHE: 'GRE_AI_CACHE' };
 const MODELS = [
   { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash（快速，免費額度可用）', tier: 'mid' },
   { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro（推理較強，數學推薦）', tier: 'top' },
@@ -429,17 +429,17 @@ const LEVEL_ZH = ['未複習', '不熟', '有印象', '熟練'];
 /* ---------- AI 指令與輸出格式（統一 JSON Schema，日後換模型格式不變） ---------- */
 const SYSTEM = `你是資深 GRE 名師，學生是台灣考生。學生會貼上一道 GRE 題目（可能是文字或截圖）。請全程使用繁體中文（台灣慣用語）撰寫解析，英文原文、單字與片語保留英文。
 推導規則：
-- 先在 scratch_work 完整推導：Quant 要列出計算並驗算；填空先找線索詞與語意方向，再逐一檢查選項。
+- scratch_work 寫精簡推導（150 字內）：Quant 列出關鍵算式並驗算；填空寫線索詞、語意方向與選項檢查結果。
 - 若題目資訊不完整（文章被截斷、截圖看不清），在 warnings 說明，不要亂猜。
 - Sentence Equivalence 必須給兩個答案，並說明兩者為何同義。
 輸出規則：
 - answer：最終答案。多空格寫成「空格 1：X；空格 2：Y」。
 - parts：每個空格（或小題、解題步驟）一筆：label、answer、clue（線索詞與轉折詞，保留英文並說明語意方向；Quant 寫考點）、structure（句構分析；Quant 寫解法）、reasoning（為何選它與主要干擾選項為何錯，100 字內；Quant 寫計算與驗算）。引用原文用 **粗體**。
 - translation：整題（題目加選項）完整繁體中文翻譯。
-- vocab：值得學的單字與片語（最多 10 筆），word 用原形，pos 詞性，meaning_zh 簡潔，synonyms 2–4 個 GRE 常見同義字。
+- vocab：值得學的單字與片語（最多 8 筆），word 用原形，pos 詞性，meaning_zh 簡潔，synonyms 2–4 個 GRE 常見同義字。
 - 若訊息附有「Mason 字庫參考資料」，題目中出現在其中的字，meaning_zh 與 synonyms 以該資料為準。
 - diagnosis：若學生提供「我的答案」，用 2–3 句指出錯在哪個思考環節；沒有則留空字串。
-- 不要使用 markdown 標題、表格或條列符號。`;
+- 不要使用 markdown 標題、表格或條列符號；所有中文必須是繁體中文。`;
 const SCHEMA = {
   type: 'object',
   properties: {
@@ -703,27 +703,44 @@ $('drop').ondragleave = () => $('drop').classList.remove('over');
 $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); if (f) loadImg(f); };
 document.addEventListener('paste', e => { if (!$('solver').classList.contains('active')) return; const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (f) loadImg(f); });
 
-/* 模型與 API Key */
+/* 模型與 API Key（Gemini 為主力，Groq Llama 為備援） */
+const GEMINI_LITE = 'gemini-flash-lite-latest';                 // Gemini 額度不足時先改用的省額度模型
+const GROQ_TEXT = 'llama-3.3-70b-versatile';                     // Groq 文字題預設模型
+const GROQ_VISION = 'meta-llama/llama-4-scout-17b-16e-instruct'; // Groq 截圖題（支援圖片）
 const getKey = () => lsGet(LS.KEY);
+const getGroqKey = () => lsGet(LS.GROQ);
+const groqModel = () => lsGet(LS.GROQ_MODEL) || GROQ_TEXT;
+const hasAnyKey = () => !!(getKey() || getGroqKey());
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 const isSample = () => sampleId && $('q').value.trim() === SAMPLES[sampleId].question.trim() && !imgData;
-const modelId = () => $('model').value === 'custom' ? ($('customModel').value.trim() || 'gemini-2.5-flash') : $('model').value;
+const modelId = () => $('model').value === 'custom' ? ($('customModel').value.trim() || 'gemini-flash-latest') : $('model').value;
 function updateHint() {
   const msgs = [], m = MODELS.find(x => x.id === $('model').value);
   if (curType === 'Quant' && m?.tier !== 'top') msgs.push('數學題建議改用 Pro 模型，準確度較高。');
   if (imgData && !$('q').value.trim()) msgs.push('只有截圖時無法做字庫掃描；若想要考點比對，請一併貼上題目文字。');
-  if (!getKey() && !isSample()) msgs.push('尚未設定 API Key：可先點上方範例題體驗示範模式。');
+  if (!hasAnyKey() && !isSample()) msgs.push('尚未設定 API Key：可先點上方範例題體驗示範模式。');
+  if (getKey() && !getGroqKey()) msgs.push('建議到右上角加入 Groq Key，Gemini 額度用完時會自動改用 Llama。');
   $('hint').textContent = msgs.join(' ');
-  $('goLbl').textContent = !getKey() && isSample() ? '開始解析（示範模式）' : '開始解析';
-  $('keyBtn').classList.toggle('ok', !!getKey()); $('keyLbl').textContent = getKey() ? 'API Key 已設定' : 'API Key';
+  $('goLbl').textContent = !hasAnyKey() && isSample() ? '開始解析（示範模式）' : '開始解析';
+  const n = [getKey() && 'Gemini', getGroqKey() && 'Groq'].filter(Boolean);
+  $('keyBtn').classList.toggle('ok', n.length > 0); $('keyLbl').textContent = n.length ? `已設定：${n.join('＋')}` : 'API Key';
 }
 function keyModal() {
-  openModal(`<h3>Gemini API Key<button class="x" data-close aria-label="關閉">&times;</button></h3>
-    <p class="sub">Key 只存在你的瀏覽器 localStorage，並直接送往 Google，不經過任何第三方伺服器。請勿在公用電腦使用。
-    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">免費申請 Key <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
-    <input type="password" id="keyIn" placeholder="貼上你的 API Key" value="${esc(getKey())}" style="margin-top:.8rem">
-    <div class="mrow">${getKey() ? '<button class="btn ghost" id="keyDel">清除 Key</button>' : ''}<button class="btn line" data-close>取消</button><button class="btn" id="keySave">儲存</button></div>`);
-  $('keySave').onclick = () => { const k = $('keyIn').value.trim(); if (!k) return toast('請貼上 Key'); lsSet(LS.KEY, k); closeModal(); updateHint(); toast('API Key 已儲存'); };
-  $('keyDel') && ($('keyDel').onclick = () => { try { localStorage.removeItem(LS.KEY); } catch {} closeModal(); updateHint(); toast('已清除 Key'); });
+  openModal(`<h3>API Key 設定<button class="x" data-close aria-label="關閉">&times;</button></h3>
+    <p class="sub">Key 只存在你的瀏覽器 localStorage，直接送往 Google／Groq，不經過其他伺服器。請勿在公用電腦使用。</p>
+    <label for="keyIn">Gemini API Key（主力） <a class="sub" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">免費申請 <i class="fa-solid fa-arrow-up-right-from-square"></i></a></label>
+    <input type="password" id="keyIn" placeholder="AIza…" value="${esc(getKey())}">
+    <label for="groqIn">Groq API Key（備援：Llama） <a class="sub" href="https://console.groq.com/keys" target="_blank" rel="noopener">免費申請 <i class="fa-solid fa-arrow-up-right-from-square"></i></a></label>
+    <input type="password" id="groqIn" placeholder="gsk_…" value="${esc(getGroqKey())}">
+    <label for="groqModelIn">Groq 模型 ID <span class="sub">選填，預設 ${GROQ_TEXT}；截圖題自動用 Llama 4 Scout</span></label>
+    <input type="text" id="groqModelIn" placeholder="${GROQ_TEXT}" value="${esc(lsGet(LS.GROQ_MODEL))}">
+    <p class="sub" style="margin-top:.8rem">解析順序：Gemini（所選模型）→ 額度不足時等待重試 → Gemini Flash-Lite → Groq Llama。兩個 Key 只設一個也可以。</p>
+    <div class="mrow"><button class="btn line" data-close>取消</button><button class="btn" id="keySave">儲存</button></div>`);
+  $('keySave').onclick = () => {
+    const set = (k, v) => { if (v) lsSet(k, v); else try { localStorage.removeItem(k); } catch {} };
+    set(LS.KEY, $('keyIn').value.trim()); set(LS.GROQ, $('groqIn').value.trim()); set(LS.GROQ_MODEL, $('groqModelIn').value.trim());
+    closeModal(); updateHint(); toast(hasAnyKey() ? 'API Key 已儲存' : '已清除所有 Key');
+  };
 }
 $('keyBtn').onclick = keyModal;
 (function initModels() {
@@ -734,7 +751,7 @@ $('keyBtn').onclick = keyModal;
   $('model').onchange = sync; $('customModel').oninput = () => lsSet(LS.CUSTOM, $('customModel').value.trim()); sync();
 })();
 
-/* Gemini 呼叫（Schema 轉成 Gemini 格式） */
+/* 共用：把 Schema 轉成 Gemini 格式、整理模型輸出 */
 const toGemini = s => Array.isArray(s) ? s.map(toGemini) : (s && typeof s === 'object')
   ? Object.fromEntries(Object.entries(s).map(([k, v]) => [k, k === 'type' ? String(v).toUpperCase() : toGemini(v)])) : s;
 function normalize(a) {
@@ -744,44 +761,122 @@ function normalize(a) {
     parts: arr(a.parts).map(p => ({ label: s(p?.label), answer: s(p?.answer), clue: s(p?.clue), structure: s(p?.structure), reasoning: s(p?.reasoning) })),
     vocab: arr(a.vocab).filter(v => v?.word).map(v => ({ word: s(v.word), pos: s(v.pos), meaning_zh: s(v.meaning_zh), synonyms: arr(v.synonyms).map(s) })) };
 }
-async function callGemini(text, qType) {
-  const key = getKey(); if (!key) { keyModal(); throw new Error('請先設定 Gemini API Key（右上角鑰匙），或改用範例題體驗示範模式。'); }
-  const body = {
-    systemInstruction: { parts: [{ text: SYSTEM }] },
-    contents: [{ role: 'user', parts: [...(imgData ? [{ inlineData: { mimeType: 'image/jpeg', data: imgData } }] : []), { text }] }],
-    generationConfig: { maxOutputTokens: qType === 'Quant' ? 32000 : 16000, responseMimeType: 'application/json', responseSchema: toGemini(SCHEMA) }
-  };
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId())}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    const msg = data.error?.message || `API 錯誤 (${r.status})`;
-    if (r.status === 404) throw new Error(`找不到模型「${modelId()}」，請在下拉選單改選其他模型或輸入正確的模型 ID。（${msg}）`);
-    if (r.status === 429) throw new Error('已達免費額度上限，請稍後再試或改用其他模型。');
-    if (r.status === 400 && /key/i.test(msg)) throw new Error('API Key 無效，請重新設定。');
-    throw new Error(msg);
-  }
-  if (data.promptFeedback?.blockReason) throw new Error('題目被安全過濾擋下：' + data.promptFeedback.blockReason);
-  const c = data.candidates?.[0];
-  if (c?.finishReason === 'MAX_TOKENS') throw new Error('回答被截斷（題目太長），請縮短後重試');
-  let out = (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
-  try { out = JSON.parse(out); } catch { throw new Error('模型回傳格式錯誤，請重試或換一個模型'); }
+function parseOut(raw) {
+  let out = String(raw || '').replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
+  try { out = JSON.parse(out); } catch { const m = out.match(/\{[\s\S]*\}/); try { out = JSON.parse(m?.[0]); } catch { throw new Error('模型回傳格式錯誤，請重試'); } }
   out = normalize(out);
   if (!out.answer) throw new Error('模型沒有給出答案，請重試或換更強的模型');
   return out;
 }
+// 可以改用下一個模型的錯誤：額度不足(429)、模型不存在(404)、伺服器忙碌(500/503)
+function apiError(status, msg, retryAfter) {
+  const e = new Error(msg); e.status = status; e.fallback = [404, 429, 500, 503].includes(status); e.retryAfter = retryAfter; return e;
+}
 
-$('go').onclick = async () => {
+async function callGemini(model, text, qType) {
+  const body = {
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{ role: 'user', parts: [...(imgData ? [{ inlineData: { mimeType: 'image/jpeg', data: imgData } }] : []), { text }] }],
+    generationConfig: { maxOutputTokens: qType === 'Quant' ? 16384 : 8192, responseMimeType: 'application/json', responseSchema: toGemini(SCHEMA) }
+  };
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': getKey() }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const msg = data.error?.message || `API 錯誤 (${r.status})`;
+    const delay = parseFloat((data.error?.details || []).find(d => d.retryDelay)?.retryDelay) || 0;
+    if (r.status === 400 && /key/i.test(msg)) throw apiError(400, 'Gemini API Key 無效，請重新設定。');
+    if (r.status === 404) throw apiError(404, `找不到 Gemini 模型「${model}」`);
+    if (r.status === 429) throw apiError(429, 'Gemini 免費額度已用完', delay);
+    throw apiError(r.status, msg);
+  }
+  if (data.promptFeedback?.blockReason) throw new Error('題目被安全過濾擋下：' + data.promptFeedback.blockReason);
+  const c = data.candidates?.[0];
+  if (c?.finishReason === 'MAX_TOKENS') throw new Error('回答被截斷（題目太長），請縮短後重試');
+  return parseOut((c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join(''));
+}
+
+const GROQ_FORMAT = `
+請只輸出一個 JSON 物件（不要有其他文字），格式如下：
+{"scratch_work":"","answer":"","parts":[{"label":"","answer":"","clue":"","structure":"","reasoning":""}],"translation":"","vocab":[{"word":"","pos":"","meaning_zh":"","synonyms":[""]}],"diagnosis":"","warnings":""}
+所有中文一律使用繁體中文，不可出現簡體字。`;
+async function callGroq(text, qType) {
+  const model = imgData ? GROQ_VISION : groqModel();
+  const content = imgData ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + imgData } }] : text;
+  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + getGroqKey() },
+    body: JSON.stringify({ model, messages: [{ role: 'system', content: SYSTEM + GROQ_FORMAT }, { role: 'user', content }], response_format: { type: 'json_object' }, temperature: 0.2, max_tokens: qType === 'Quant' ? 6000 : 4000 })
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const msg = data.error?.message || `API 錯誤 (${r.status})`;
+    if (r.status === 401) throw apiError(401, 'Groq API Key 無效，請重新設定。');
+    if (r.status === 404) throw apiError(404, `找不到 Groq 模型「${model}」，請到 API Key 設定改填正確的模型 ID。`);
+    if (r.status === 429) throw apiError(429, 'Groq 免費額度也暫時用完了，請過幾分鐘再試。');
+    throw apiError(r.status, 'Groq：' + msg);
+  }
+  const c = data.choices?.[0];
+  if (c?.finish_reason === 'length') throw new Error('回答被截斷（題目太長），請縮短後重試');
+  return { out: parseOut(c?.message?.content), model };
+}
+
+/* 解析流程：Gemini → 等待重試 → Gemini Flash-Lite → Groq Llama */
+async function solve(text, qType, status) {
+  const notes = [];
+  if (getKey()) {
+    const models = [...new Set([modelId(), GEMINI_LITE])];
+    for (let i = 0; i < models.length; i++) {
+      const m = models[i];
+      try { status(i ? 'Gemini 額度不足，改用 Flash-Lite…' : 'Gemini 解析中…'); return { out: await callGemini(m, text, qType), by: `Gemini（${m}）`, note: notes.join('，') }; }
+      catch (e) {
+        if (!e.fallback) throw e;
+        // 每分鐘額度用完時，Google 會告訴我們要等幾秒；15 秒內就等一下再試同一個模型
+        if (e.status === 429 && e.retryAfter > 0 && e.retryAfter <= 15) {
+          for (let s = Math.ceil(e.retryAfter); s > 0; s--) { status(`Gemini 每分鐘額度已滿，${s} 秒後自動重試…`); await sleep(1000); }
+          try { return { out: await callGemini(m, text, qType), by: `Gemini（${m}）`, note: '等待後重試成功' }; } catch (e2) { if (!e2.fallback) throw e2; }
+        }
+        notes.push(`${m}：${e.message}`);
+      }
+    }
+  }
+  if (getGroqKey()) {
+    status(getKey() ? 'Gemini 額度不足，改用 Groq Llama 備援…' : 'Groq Llama 解析中…');
+    const g = await callGroq(text, qType);
+    return { out: g.out, by: `Groq（${g.model}）`, note: getKey() ? 'Gemini 額度不足，已自動切換到 Llama 備援' : '' };
+  }
+  if (!getKey()) { keyModal(); throw new Error('請先在右上角設定 Gemini 或 Groq 的 API Key，或改用範例題體驗示範模式。'); }
+  throw new Error(`Gemini 免費額度已用完（${notes.join('；')}）。可以到右上角加入免費的 Groq Key 當備援，或稍後再試。`);
+}
+
+/* 解析結果快取：同一題不重複呼叫 API */
+const CACHE_MAX = 40;
+const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + '_' + s.length; };
+const cacheKey = (q, opts, mine) => hashStr([curType, q, opts, mine, imgData ? imgData.length + imgData.slice(0, 3000) : ''].join('|'));
+function cacheGet(k) { return load(LS.CACHE, {})[k] || null; }
+function cachePut(k, v) {
+  const c = load(LS.CACHE, {}); c[k] = { ...v, t: Date.now() };
+  const keys = Object.keys(c).sort((a, b) => c[b].t - c[a].t); keys.slice(CACHE_MAX).forEach(x => delete c[x]);
+  save(LS.CACHE, c);
+}
+
+async function runSolve(force) {
   const q = $('q').value.trim(), opts = $('opts').value.trim(), mine = $('mine').value.trim();
   if (!q && !imgData) { toast('請先輸入題目、上傳截圖，或載入範例題'); $('q').focus(); return; }
-  const demo = !getKey() && isSample();
-  const refs = scanText(q + ' ' + opts).words.slice(0, 60);
-  const refText = refs.length ? `\n\nMason 字庫參考資料（共 ${refs.length} 字）：\n` + refs.map(w => `${w.word} | ${w.zh} | 字根：${w.root || '—'} | 同義：${w.syn.slice(0, 6).join(', ') || '—'}`).join('\n') : '';
+  const demo = !hasAnyKey() && isSample();
+  const refs = scanText(q + ' ' + opts).words.slice(0, 20);
+  const refText = refs.length ? `\n\nMason 字庫參考資料（共 ${refs.length} 字）：\n` + refs.map(w => `${w.word}|${w.zh}|${w.syn.slice(0, 4).join(',')}`).join('\n') : '';
   const text = `題型：${curType}\n題目：${q || '(見截圖)'}\n選項：${opts || '無／見截圖'}\n我的答案：${mine || '未提供'}${refText}`;
+  const ck = cacheKey(q, opts, mine), hit = !force && !demo && cacheGet(ck);
+  const status = msg => { $('result').innerHTML = `<div class="loading"><div class="bars"><i></i><i></i><i></i><i></i></div>${esc(msg)}</div>`; };
   $('go').disabled = true;
-  $('result').innerHTML = `<div class="loading"><div class="bars"><i></i><i></i><i></i><i></i></div>${demo ? '載入示範解析…' : curType === 'Quant' ? 'AI 正在推導並驗算，約需 30–60 秒…' : 'AI 解析中，約需 10–30 秒…'}</div>`;
+  status(demo ? '載入示範解析…' : '解析中…');
   try {
-    if (demo) { await new Promise(r => setTimeout(r, 700)); lastAi = normalize(SAMPLES[sampleId].demo); lastAi.demo = true; }
-    else lastAi = await callGemini(text, curType);
+    if (demo) { await sleep(700); lastAi = normalize(SAMPLES[sampleId].demo); lastAi.demo = true; }
+    else if (hit) { lastAi = { ...hit.out, by: hit.by, note: '使用先前的解析結果，未消耗額度', cached: true }; }
+    else {
+      const r = await solve(text, curType, status);
+      lastAi = { ...r.out, by: r.by, note: r.note };
+      cachePut(ck, { out: r.out, by: r.by });
+    }
     lastAi.qType = curType;
     lastMeta = { type: curType, question: q || '(截圖題目)', options: opts, mine };
     lastSavedId = null; showResult(lastAi);
@@ -789,7 +884,8 @@ $('go').onclick = async () => {
   } catch (e) {
     $('result').innerHTML = `<div class="err"><b>解析失敗</b><br>${esc(e.message)}</div><p class="sub" style="margin-top:1rem">提示：左側「即時考點掃描」不需 API 仍可使用；也可以點範例題體驗示範模式。</p>`;
   } finally { $('go').disabled = false; }
-};
+}
+$('go').onclick = () => runSolve(false);
 
 function renderSolve(a, qType) {
   const L = (qType || a.qType) === 'Quant' ? ['考點', '解法', '計算與驗算'] : ['線索詞／轉折', '句構分析', '解析'];
@@ -816,6 +912,7 @@ function showResult(a) {
     return `<tr><td><button class="mw" data-act="word" data-w="${esc(v.word)}">${esc(v.word)}</button><span class="src ${m ? 'Mason' : 'AI'}">${m ? 'Mason' : 'AI'}</span>${m?.root ? `<div class="sub">字根：${esc(m.root)}</div>` : ''}</td>
       <td>${esc(v.pos)}</td><td>${esc(v.meaning_zh || m?.zh)}</td><td>${esc(syn.join(', '))}</td><td>${addBtn(v.word, `data-ai="${i}"`)}</td></tr>`; }).join('');
   $('result').innerHTML = `${a.demo ? '<div class="demo"><i class="fa-solid fa-flask"></i> <b>示範模式</b>：這是預先寫好的範例解析。設定 API Key 後即可解析任何題目。</div>' : ''}
+    ${a.by ? `<div class="sub" style="margin-bottom:.6rem"><i class="fa-solid fa-microchip"></i> 解析模型：${esc(a.by)}${a.note ? `　<span style="color:#B7791F">${esc(a.note)}</span>` : ''}${a.cached ? ` <button class="btn line sm" id="reSolve"><i class="fa-solid fa-rotate"></i>重新解析</button>` : ''}</div>` : ''}
     <div class="ztabs">
       <button class="zt active" data-z="zSolve">解題區</button>
       <button class="zt" data-z="zTrans">翻譯與單字<span class="n">${(a.vocab || []).length}</span></button>
@@ -836,6 +933,7 @@ function showResult(a) {
       <button class="btn" id="saveMistake"><i class="fa-solid fa-book-bookmark"></i>加入錯題本</button>
       <button class="btn yellow" id="saveAllWords"><i class="fa-solid fa-star"></i>一鍵收藏本題單字</button>
     </div>`;
+  $('reSolve') && ($('reSolve').onclick = () => runSolve(true));
   $('saveMistake').onclick = () => {
     if (lastSavedId) return toast('這題已經在錯題本了');
     const now = Date.now();
@@ -1080,6 +1178,7 @@ const SPEC_ROWS = [
   ['A 即時解題', '邏輯轉折點分析', '本機「即時考點掃描」以四色標出轉折／因果／延續／否定訊號字（不需 API）', 'solver'],
   ['A 即時解題', '自動比對 Mason 字庫、字根、同義詞', '題幹與選項即時比對 2,077 字（含字形變化），點字顯示字根、音標、例句；37 組同義詞組', 'solver'],
   ['A 即時解題', '同義詞替換（等義填空考點）', '選項自動偵測同義配對（例：equivocal ≈ evasive）', 'solver'],
+  ['A 即時解題', '解決免費額度不足', '精簡提示詞與輸出；額度用完自動等待重試 → Gemini Flash-Lite → Groq Llama 備援；同一題結果快取，不重複消耗額度', 'solver'],
   ['A 即時解題', '加入錯題本／收藏單字', '解析下方一鍵按鈕；可單字收藏或一鍵收藏整題', 'solver'],
   ['B 錯題本', '依題型分類頁籤', '全部／填空／閱讀／數學頁籤，附題數', 'notebook'],
   ['B 錯題本', '原題、正確答案、解析', '卡片顯示題目、選項、正確答案 vs 我的答案、可展開 AI 解析', 'notebook'],
@@ -1099,7 +1198,8 @@ const TIMELINE = [
   ['v3 解析排版', '討論並確定順序：答案 → 逐空解析（線索詞／句構／理由）→ 整題翻譯 → 單字表；加入「我的答案」盲點診斷與「加入單字書」。', '原因：學生需要的是「為什麼」，不只是答案。'],
   ['v4 錯題管理', '錯題本加入個人筆記、「需再複習／已掌握」狀態與篩選、JSON 匯出。', '原因：AI 解析偏制式，需要學生用自己的話補充。'],
   ['v5 字庫定位', '釐清 assets 用途：字庫不是拿來「訓練」LLM，而是前端高頻字比對與提示；把 PDF/CSV 轉成 JSON。', '問題：模型一度誤會字庫用途，把整個字庫灌進單字卡。'],
-  ['v6 依評分標準全面檢修（本版）', '逐條對照規格書修正落差：修好字庫讀取（原本巢狀 JSON 只讀到 2 筆）、清洗同義詞資料為 37 組、新增本機即時考點掃描與 SE 同義配對、錯題本題型頁籤／編輯／手動新增／匯入、單字書熟練度排序與翻牌記憶模式、示範模式、色彩改回規格書學院風配色、加入本對照頁。', '原因：老師回饋「實作與規格書對應不足、互動不夠」。']
+  ['v6 依評分標準全面檢修', '逐條對照規格書修正落差：修好字庫讀取（原本巢狀 JSON 只讀到 2 筆）、清洗同義詞資料為 37 組、新增本機即時考點掃描與 SE 同義配對、錯題本題型頁籤／編輯／手動新增／匯入、單字書熟練度排序與翻牌記憶模式、示範模式、色彩改回規格書學院風配色、加入本對照頁。', '原因：老師回饋「實作與規格書對應不足、互動不夠」。'],
+  ['v7 額度優化與多模型備援（本版）', '精簡提示詞與輸出長度、字庫參考由 60 字減為 20 字；遇到額度不足自動倒數重試，再依序改用 Gemini Flash-Lite、Groq Llama；同一題的解析結果存在瀏覽器，重看不再消耗額度；結果上方標示實際使用的模型。', '問題：Gemini 免費額度常常不夠用，解析跑不出來。']
 ];
 $('specTable').innerHTML = `<thead><tr><th>模組</th><th>規格書要求</th><th>實際實作</th><th></th></tr></thead><tbody>${SPEC_ROWS.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><span class="ok">✓</span> ${esc(r[2])}</td><td>${r[3] !== 'about' ? `<button class="btn line sm" onclick="goTab('${r[3]}')">試試看</button>` : ''}</td></tr>`).join('')}</tbody>`;
 $('timeline').innerHTML = TIMELINE.map((t, i) => `<li class="${i === TIMELINE.length - 1 ? 'now' : ''}"><b>${esc(t[0])}</b><p>${esc(t[1])}</p><p class="why">${esc(t[2])}</p></li>`).join('');

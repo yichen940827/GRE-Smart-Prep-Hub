@@ -11,7 +11,12 @@ GRE 智慧互動解題平台，專為台灣考生設計：貼上不會的 GRE �
 3. 按「開始解析（示範模式）」→「加入錯題本」→「一鍵收藏本題單字」。
 4. 到「單字書」切換「翻牌記憶」，用空白鍵翻面、1/2/3 評分。
 
-要解析自己的題目：點右上角 **API Key**，貼上 [Google AI Studio](https://aistudio.google.com/apikey) 免費申請的 Gemini Key。
+要解析自己的題目：點右上角 **API Key**，貼上 [Google AI Studio](https://aistudio.google.com/apikey) 免費申請的 Gemini Key。建議再加上 [Groq](https://console.groq.com/keys) 的免費 Key 當備援。
+
+### 免費額度不夠用時
+- 解析順序：Gemini（所選模型）→ 額度不足時自動倒數重試 → Gemini Flash-Lite → Groq Llama。
+- 同一題解析過會存在瀏覽器，再看一次不會消耗額度（需要時可按「重新解析」）。
+- 提示詞與輸出已精簡，每次解析用量較少。
 
 ## 功能
 | 模組 | 重點 |
@@ -21,7 +26,7 @@ GRE 智慧互動解題平台，專為台灣考生設計：貼上不會的 GRE �
 | 單字書 | 完整單字卡（音標、字根、中英釋義、例句、同義字）、Mason 字庫查字、遮蓋中文、熟練度與排序、翻牌記憶模式 |
 
 ## 技術
-單一 `index.html`（HTML/CSS/Vanilla JS）、Gemini REST API＋JSON Schema、`localStorage` 保存資料、`fetch` 載入 `assets/` 字庫。
+單一 `index.html`（HTML/CSS/Vanilla JS）、Gemini REST API＋Groq（Llama）備援＋JSON Schema、`localStorage` 保存資料、`fetch` 載入 `assets/` 字庫。
 
 ## 檔案結構
 ```
