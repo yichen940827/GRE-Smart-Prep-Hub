@@ -3,567 +3,1117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GRE Master Pro</title>
+<title>GRE Smart Prep Hub｜GRE 智慧互動解題平台</title>
+<meta name="description" content="專為台灣考生設計的 GRE 互動解題平台：AI 中文解析、Mason 字庫即時比對、錯題本與單字卡。">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1E1B3A;--pink:#FF4F9A;--pink-soft:#FFE3EF;--yellow:#FFD21F;--yellow-soft:#FFF4B8;--line:#E7E5F0;--mute:#6B6880;--display:'Bricolage Grotesque','Noto Sans TC',sans-serif}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans TC',sans-serif}
-body{background:#fff;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;line-height:1.7}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:.9rem clamp(1rem,4vw,3rem);border-bottom:2px solid var(--ink);background:#fff;position:sticky;top:0;z-index:100}
-.logo{font-family:var(--display);font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:10px}
-.logo b{font-family:var(--display);background:var(--yellow);border:2px solid var(--ink);border-radius:10px;padding:0 .55rem;transform:rotate(-4deg);display:inline-block}
-nav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-.tab{background:none;border:2px solid transparent;border-radius:999px;padding:.35rem 1rem;font-size:.95rem;font-weight:700;cursor:pointer}
-.tab:hover{background:var(--yellow-soft)}.tab.active{background:var(--pink);border-color:var(--ink)}
-.gear{margin-left:.6rem;background:none;border:2px solid var(--ink);border-radius:999px;padding:.35rem 1rem;font-size:.9rem;font-weight:700;cursor:pointer}
-.gear:hover{background:var(--yellow)}
-.container{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem) 4rem;width:100%;flex-grow:1}
-.pane{display:none}.pane.active{display:block}
-.hero{background:var(--yellow);border:2px solid var(--ink);border-radius:28px;padding:clamp(1.6rem,4vw,2.8rem);margin:clamp(1.2rem,3vw,2rem) 0 clamp(1.4rem,3vw,2.2rem)}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4.6vw,3.4rem);line-height:1.12;max-width:20ch}
-.hero p{margin-top:.8rem;max-width:40rem;font-size:1.05rem}
-.card{padding-top:clamp(1.4rem,4vw,2.4rem)}
-.card-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:1.4rem}
-.card-h span{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.2}
-.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-label{display:block;font-weight:700;margin:1.1rem 0 .4rem;font-size:.95rem}
-.sub{font-weight:400;color:var(--mute);font-size:.85rem;margin-left:.4rem}
-select,input[type=text],input[type=password],textarea{width:100%;padding:.7rem .9rem;border:2px solid var(--ink);border-radius:12px;font-size:1rem;background:#fff;color:var(--ink)}
-select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px var(--pink-soft)}
-textarea{min-height:150px;resize:vertical}
-.drop{border:2px dashed var(--ink);border-radius:12px;padding:.8rem;text-align:center;color:var(--mute);cursor:pointer;font-size:.95rem;margin-top:.6rem}
-.drop:hover{background:var(--yellow-soft)}
-#prevWrap{display:none;margin-top:.6rem}#prev{max-width:100%;max-height:200px;border-radius:10px;border:2px solid var(--ink)}
-.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);padding:.65rem 1.4rem;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--pink)}
-.btn:disabled{opacity:.5;cursor:wait;transform:none;box-shadow:none}
-.btn.gold{background:var(--pink);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}.btn.gold:hover{box-shadow:5px 5px 0 var(--ink)}
-.btn.line{background:#fff;color:var(--ink)}.btn.line:hover{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
-.btn.sm{padding:.2rem .8rem;font-size:.85rem}
-.hint{font-size:.85rem;color:#B42318;margin-top:.3rem}
-.warn{background:var(--yellow-soft);border:2px solid var(--ink);border-radius:14px;padding:.8rem 1rem;margin-bottom:1rem}
-.warn code{background:#fff;padding:0 .3rem;border-radius:4px;font-family:monospace}
-.err{background:var(--pink-soft);border:2px solid var(--ink);border-radius:12px;padding:.8rem 1rem}
-.out{border:2px solid var(--ink);border-radius:24px;padding:1.4rem 1.6rem;min-height:420px;box-shadow:8px 8px 0 var(--pink)}
-.empty{color:var(--mute);text-align:center;padding:5rem 1rem}
-.ztabs{display:flex;align-items:center;gap:.5rem;margin-bottom:1.3rem;flex-wrap:wrap}
-.zt{background:none;border:2px solid var(--ink);border-radius:999px;padding:.3rem 1rem;font-size:.95rem;font-weight:700;cursor:pointer}
-.zt.active{background:var(--yellow)}
-.cnt{background:var(--pink);border:2px solid var(--ink);border-radius:999px;font-size:.72rem;padding:0 .45rem;margin-left:.4rem}
-.ztabs .btn{margin-left:auto}
-.zone{display:none}.zone.active{display:block}
-.ans{background:var(--yellow);border:2px solid var(--ink);border-radius:18px;padding:1rem 1.3rem;box-shadow:4px 4px 0 var(--pink)}
-.ans span{font-size:.85rem;font-weight:700}
-.av{font-family:var(--display);font-weight:800;font-size:1.8rem;line-height:1.3}
-.part{padding:1.3rem 0;border-bottom:2px dashed var(--line)}
-.ph{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;flex-wrap:wrap}
-.ph b{font-family:var(--display);font-size:1.15rem;font-weight:800}
-.pa{background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:0 .8rem;font-weight:700}
-.part dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.55rem 1rem}
-.part dt{font-weight:700;color:var(--mute);font-size:.88rem;padding-top:.15rem}
-@media(max-width:600px){.part dl{grid-template-columns:1fr;gap:.1rem}.part dd{margin-bottom:.6rem}}
-dd b,.tr b{background:linear-gradient(transparent 55%,var(--yellow) 55%);font-weight:700}
-.diag{margin-top:1.2rem;background:var(--pink-soft);border-radius:14px;padding:.9rem 1.1rem}
-.fold{margin-top:1.2rem}.fold summary{cursor:pointer;font-weight:700}.foldb{margin-top:.6rem;color:var(--mute);font-size:.95rem}
-.xs{margin-bottom:2.2rem}.xs h3{font-family:var(--display);font-weight:800;font-size:1.25rem;margin-bottom:.8rem}
-.tr{line-height:2;white-space:pre-wrap}
+/* ===== 色彩系統（對應規格書第 2 節） ===== */
+:root{
+  --pink-bg:#FFEFF2; --pink:#FFB6C1;            /* 主色：學院粉 */
+  --navy:#1A365D; --blue:#2B6CB0;               /* 撞色 1：學院藍（標題、按鈕、閱讀題） */
+  --yellow:#ECC94B; --cream:#FFF5F5;            /* 撞色 2：芥末黃（強調、收藏、填空題） */
+  --purple:#805AD5; --green:#38A169;            /* 撞色 3：數學紫／正確綠 */
+  --bg:#FAFAFA; --text:#2D3748; --mute:#718096; --line:#E2E8F0; --card:#fff;
+  --blue-soft:#EBF4FF; --yellow-soft:#FEFCBF; --purple-soft:#F3EEFF; --green-soft:#E6F6EC;
+  --radius:12px; --shadow:0 2px 10px rgba(26,54,93,.07);
+  --serif:'Noto Serif TC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans TC',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+
+/* Navbar */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:3px solid var(--navy)}
+.nav{max-width:1240px;margin:0 auto;padding:.6rem 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;color:var(--navy);font-size:1.15rem;text-decoration:none}
+.logo i{background:var(--navy);color:var(--yellow);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1rem}
+.logo small{display:block;font-family:'Noto Sans TC';font-weight:500;font-size:.72rem;color:var(--mute);line-height:1.1}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tab{background:none;border:none;border-radius:999px;padding:.4rem .9rem;font-weight:700;cursor:pointer;color:var(--navy);display:flex;align-items:center;gap:6px}
+.tab:hover{background:var(--pink-bg)}
+.tab.active{background:var(--navy);color:#fff}
+.tab .badge{background:var(--yellow);color:var(--navy);border-radius:999px;font-size:.7rem;padding:0 .4rem;min-width:1.3rem;text-align:center}
+.keybtn{border:2px solid var(--navy);background:#fff;border-radius:999px;padding:.3rem .8rem;font-weight:700;cursor:pointer;color:var(--navy);display:flex;gap:6px;align-items:center}
+.keybtn.ok{border-color:var(--green);color:var(--green)}
+
+.container{max-width:1240px;margin:0 auto;padding:0 16px 4rem;width:100%;flex:1}
+.pane{display:none}.pane.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Hero */
+.hero{background:var(--pink-bg);border:2px solid var(--pink);border-radius:var(--radius);padding:clamp(1.2rem,4vw,2.2rem);margin:1.4rem 0;position:relative;overflow:hidden}
+.hero::after{content:"GRE";position:absolute;right:-10px;bottom:-40px;font-family:var(--serif);font-weight:900;font-size:9rem;color:rgba(255,182,193,.45);line-height:1;pointer-events:none}
+.hero h1{font-family:var(--serif);color:var(--navy);font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.3;position:relative}
+.hero p{max-width:44rem;margin-top:.5rem;position:relative}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem;position:relative}
+.steps span{background:#fff;border:1.5px solid var(--navy);border-radius:999px;padding:.15rem .8rem;font-size:.85rem;font-weight:700;color:var(--navy)}
+.steps b{color:var(--blue)}
+
+/* Cards */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem 1.3rem}
+.card+.card{margin-top:1rem}
+.card-t{font-family:var(--serif);color:var(--navy);font-size:1.15rem;margin-bottom:.6rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-t .sub{font-family:'Noto Sans TC';font-weight:400}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.2rem;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:700;margin:.9rem 0 .35rem;font-size:.92rem;color:var(--navy)}
+.sub{color:var(--mute);font-size:.82rem;font-weight:400}
+input[type=text],input[type=password],input[type=search],select,textarea{width:100%;border:1.5px solid #CBD5E0;border-radius:10px;padding:.6rem .8rem;background:#fff;font-size:.98rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+textarea{resize:vertical;min-height:120px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1;min-width:160px}
+
+/* Buttons */
+.btn{border:2px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:.5rem 1.2rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .12s,box-shadow .12s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--yellow)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.big{padding:.7rem 1.6rem;font-size:1.05rem}
+.btn.line{background:#fff;color:var(--navy)}
+.btn.yellow{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.btn.green{background:var(--green);border-color:var(--green)}
+.btn.sm{padding:.18rem .75rem;font-size:.84rem;border-width:1.5px}
+.btn.ghost{border-color:transparent;background:none;color:var(--mute)}
+.btn.ghost:hover{color:#C53030;box-shadow:none}
+
+/* Type tags（題型標籤配色：填空黃、閱讀藍、數學紫） */
+.ttag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:.05rem .7rem;font-size:.8rem;font-weight:700;border:1.5px solid}
+.ttag.TC{background:var(--yellow-soft);border-color:var(--yellow);color:#744210}
+.ttag.RC{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.ttag.Quant{background:var(--purple-soft);border-color:var(--purple);color:var(--purple)}
+.typeseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.typeseg button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:.5rem .3rem;cursor:pointer;font-weight:700;line-height:1.25;font-size:.9rem}
+.typeseg button small{display:block;font-weight:400;font-size:.72rem;color:var(--mute)}
+.typeseg button[data-t=TC].on{border-color:var(--yellow);background:var(--yellow-soft)}
+.typeseg button[data-t=RC].on{border-color:var(--blue);background:var(--blue-soft)}
+.typeseg button[data-t=Quant].on{border-color:var(--purple);background:var(--purple-soft)}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem}
+.samples button{border:1.5px dashed var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:.1rem .7rem;font-size:.82rem;cursor:pointer;font-weight:700}
+.samples button:hover{background:var(--blue-soft)}
+.drop{border:2px dashed #CBD5E0;border-radius:10px;padding:.6rem;text-align:center;color:var(--mute);cursor:pointer;font-size:.88rem;margin-top:.5rem}
+.drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-soft)}
+#prevWrap{display:none;margin-top:.5rem;align-items:flex-start;gap:8px}
+#prev{max-width:100%;max-height:180px;border-radius:8px;border:1.5px solid var(--line)}
+.hint{font-size:.82rem;color:#B7791F;margin-top:.3rem}
+.status{font-size:.84rem;color:var(--mute);margin-top:.6rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#CBD5E0;margin-right:6px}
+.dot.ok{background:var(--green)}.dot.bad{background:#E53E3E}
+
+/* Live scan（即時考點掃描） */
+.scanbox{background:var(--cream);border:1.5px solid var(--pink);border-radius:10px;padding:.8rem 1rem;max-height:260px;overflow:auto;white-space:pre-wrap;line-height:2;font-size:.95rem}
+.sig{border-radius:4px;padding:0 3px;font-weight:700}
+.sig.contrast{background:#BEE3F8;color:var(--navy)}
+.sig.cause{background:#C6F6D5;color:#22543D}
+.sig.cont{background:var(--yellow-soft);color:#744210}
+.sig.neg{background:#FED7E2;color:#97266D}
+.mw{background:none;border:none;border-bottom:2px solid var(--purple);color:var(--purple);font-weight:700;cursor:pointer;padding:0;line-height:1.3}
+.mw:hover{background:var(--purple-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:.5rem 0;font-size:.78rem}
+.legend span{padding:0 6px;border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.05rem .7rem;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--purple);color:var(--purple)}
+.chip.hit{border-color:var(--green);background:var(--green-soft);color:#22543D;font-weight:700}
+.pair{background:var(--green-soft);border:1.5px solid var(--green);border-radius:10px;padding:.5rem .8rem;margin-top:.5rem;font-size:.9rem}
+.mini-h{font-weight:700;color:var(--navy);font-size:.88rem;margin:.8rem 0 .35rem}
+
+/* Result */
+.out{min-height:420px}
+.empty{color:var(--mute);text-align:center;padding:3rem 1rem}
+.empty i{font-size:2.2rem;color:var(--pink);display:block;margin-bottom:.6rem}
+.ztabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:1rem;padding-bottom:.6rem;align-items:center}
+.zt{background:none;border:none;border-radius:8px;padding:.3rem .8rem;font-weight:700;cursor:pointer;color:var(--mute)}
+.zt.active{background:var(--navy);color:#fff}
+.zt .n{background:var(--yellow);color:var(--navy);border-radius:999px;font-size:.7rem;padding:0 .4rem;margin-left:4px}
+.zone{display:none}.zone.active{display:block;animation:fade .25s}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:2px dashed var(--line)}
+.demo{background:var(--yellow-soft);border:1.5px solid var(--yellow);border-radius:10px;padding:.5rem .8rem;font-size:.88rem;margin-bottom:.8rem}
+.ans{background:var(--green-soft);border:2px solid var(--green);border-radius:var(--radius);padding:.8rem 1.1rem}
+.ans span{font-size:.8rem;font-weight:700;color:var(--green)}
+.av{font-family:var(--serif);font-weight:900;font-size:1.45rem;color:#22543D;line-height:1.4}
+.part{padding:1rem 0;border-bottom:1.5px dashed var(--line)}
+.ph{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;flex-wrap:wrap}
+.ph b{font-family:var(--serif);color:var(--navy);font-size:1.05rem}
+.pa{background:var(--green);color:#fff;border-radius:999px;padding:0 .7rem;font-weight:700;font-size:.88rem}
+.part dl{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.4rem .8rem}
+.part dt{font-weight:700;color:var(--blue);font-size:.86rem;padding-top:.1rem}
+@media(max-width:600px){.part dl{grid-template-columns:minmax(0,1fr);gap:0}.part dd{margin-bottom:.5rem}}
+dd b,.tr b{background:linear-gradient(transparent 55%,var(--yellow-soft) 55%)}
+.diag{margin-top:1rem;background:var(--pink-bg);border-left:4px solid var(--pink);border-radius:8px;padding:.7rem 1rem}
+.warn{background:var(--yellow-soft);border-left:4px solid var(--yellow);border-radius:8px;padding:.6rem .9rem;margin-bottom:.8rem}
+.err{background:#FFF5F5;border-left:4px solid #E53E3E;border-radius:8px;padding:.8rem 1rem}
+details.fold{margin-top:1rem}details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.foldb{margin-top:.5rem;color:var(--mute);font-size:.92rem}
+.xs{margin-bottom:1.4rem}.xs h3{font-family:var(--serif);color:var(--navy);font-size:1.05rem;margin-bottom:.5rem}
+.tr{white-space:pre-wrap;line-height:1.9}
 .tw{overflow-x:auto}
-.vt{width:100%;border-collapse:collapse;font-size:.95rem;min-width:600px}
-.vt th{background:var(--yellow-soft);text-align:left;font-size:.85rem;font-weight:700;padding:.55rem .7rem;border-bottom:2px solid var(--ink)}
-.vt td{padding:.7rem;border-bottom:1px solid var(--line);vertical-align:top}
-.vw{font-family:var(--display);font-size:1.1rem;font-weight:800}
-.vsub{font-size:.85rem;color:var(--mute)}
-.tag{font-size:.72rem;background:var(--yellow-soft);border:1px solid var(--ink);border-radius:10px;padding:0 7px;margin-left:5px}
-.tag.in{background:var(--pink-soft)}
-.filters{display:flex;gap:8px;margin-bottom:1.4rem;flex-wrap:wrap}
-.chipbtn{padding:.3rem 1.1rem;border-radius:999px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-weight:700}
-.chipbtn.active{background:var(--yellow)}
-.mc{border:2px solid var(--ink);border-radius:18px;padding:1.2rem 1.3rem;margin-bottom:1.1rem}
-.mc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
-.mc .top b{border:2px solid var(--ink);border-radius:999px;padding:0 .8rem;background:#fff}
-.mc.TC .top b{background:var(--pink)}.mc.RC .top b{background:var(--yellow)}
-.st{cursor:pointer;border:2px solid var(--ink);padding:.15rem .9rem;border-radius:999px;font-weight:700;background:#fff}
-.st.REVIEW{background:var(--pink-soft)}.st.MASTERED{background:var(--yellow)}
-.zh{font-family:var(--display);font-weight:800;font-size:1.2rem;margin:1.4rem 0 .6rem}
-details summary{cursor:pointer;font-weight:700}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem;margin-top:1.2rem}
-.flip{height:190px;perspective:900px;cursor:pointer}
-.fi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
-.flip.on .fi{transform:rotateY(180deg)}
-.fr,.bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:1rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--ink)}
-.fr{background:#fff}.bk{background:var(--pink);transform:rotateY(180deg);font-size:.9rem;gap:6px}
-.w{font-family:var(--display);font-size:1.7rem;font-weight:800}
-.d{font-weight:800;font-size:1.15rem}
-.modal{position:fixed;inset:0;background:rgba(30,27,58,.55);display:none;justify-content:center;align-items:center;z-index:1000}
-.modal>div{background:#fff;padding:1.8rem;border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--yellow);max-width:480px;width:90%}
-.modal a{color:var(--ink);font-weight:700}
-footer{border-top:2px solid var(--ink);padding:1.2rem clamp(1rem,4vw,3rem);font-size:.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-body{background-image:radial-gradient(#E4E0F3 1.3px,transparent 1.3px);background-size:24px 24px}
-.hero{position:relative;overflow:hidden}
-.hero>*{position:relative;z-index:1}
-.hero::before{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
-.deco{position:absolute!important;z-index:1}
-.sp{right:clamp(1.5rem,9vw,7rem);bottom:1.4rem;width:64px;animation:spin 14s linear infinite}
-.sq{right:clamp(1rem,4vw,3rem);bottom:5.2rem;width:110px;transform:rotate(-8deg)}
-.sticker{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.1rem .9rem;font-weight:700;font-size:.9rem;transform:rotate(-3deg);margin-bottom:.9rem}
-.hero h1{max-width:14em}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.zone.active>*{animation:pop .4s both}
-.zone.active>*:nth-child(2){animation-delay:.06s}.zone.active>*:nth-child(3){animation-delay:.12s}.zone.active>*:nth-child(4){animation-delay:.18s}.zone.active>*:nth-child(n+5){animation-delay:.24s}
-.dots{display:flex;gap:10px;justify-content:center;padding-top:4.5rem}
-.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--pink);animation:bounce .9s infinite}
-.dots i:nth-child(2){background:var(--yellow);animation-delay:.15s}.dots i:nth-child(3){background:#fff;animation-delay:.3s}
-.tab:hover{transform:rotate(-2deg)}
-.ans{position:relative}
-.ans::after{content:"✦";position:absolute;right:18px;top:6px;font-size:1.8rem;color:var(--pink)}
-.part:hover .ph b{background:linear-gradient(transparent 55%,var(--yellow) 55%)}
-.dbs{margin-top:1rem;font-size:.88rem;color:var(--mute)}
-.dbs .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);margin-right:6px}
-.dbs.ok .dot{background:var(--yellow)}
-.dbs details{margin-top:.4rem}
-.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
-.seg button{background:#fff;border:none;padding:.2rem .9rem;font-weight:700;cursor:pointer;font-size:.9rem}
-.seg button+button{border-left:2px solid var(--ink)}
-.seg .on.r{background:var(--pink)}.seg .on.m{background:var(--yellow)}
-.mc{transition:transform .2s,box-shadow .2s}.mc:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--yellow)}
-.flip:nth-child(3n+2) .bk{background:var(--yellow)}.flip:nth-child(3n) .bk{background:var(--pink-soft)}
-.flip:nth-child(3n+1) .fr{background:var(--yellow-soft)}.flip:nth-child(3n+2) .fr{background:var(--pink-soft)}
-.flip{transition:transform .2s}.flip:hover{transform:rotate(-1.5deg) translateY(-3px)}
-.rm{margin-top:.5rem;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:0 .7rem;font-size:.8rem;cursor:pointer;font-weight:700}
-.rm:hover{background:#fff}
-@media(max-width:700px){.sq{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.vt{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+.vt th{background:var(--blue-soft);color:var(--navy);text-align:left;font-size:.82rem;padding:.45rem .6rem}
+.vt td{padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.vw{font-weight:700;color:var(--navy);font-size:1.02rem}
+.src{font-size:.68rem;border-radius:6px;padding:0 5px;margin-left:5px;font-weight:700;white-space:nowrap}
+.src.Mason{background:var(--purple-soft);color:var(--purple)}.src.AI{background:var(--blue-soft);color:var(--blue)}.src.手動{background:#EDF2F7;color:var(--mute)}
+.loading{text-align:center;padding:4rem 1rem;color:var(--mute)}
+.loading .bars{display:flex;gap:6px;justify-content:center;margin-bottom:1rem}
+.loading .bars i{width:10px;height:28px;border-radius:4px;background:var(--pink);animation:bar 1s infinite}
+.loading .bars i:nth-child(2){background:var(--yellow);animation-delay:.15s}.loading .bars i:nth-child(3){background:var(--blue);animation-delay:.3s}.loading .bars i:nth-child(4){background:var(--purple);animation-delay:.45s}
+@keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.mcard{border:1.5px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin-bottom:.6rem;background:#fff}
+.mcard .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.ph-txt{color:var(--mute);font-size:.85rem;margin-left:4px}
+
+/* Notebook */
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:1.6rem 0 1rem}
+.pagehead h2{font-family:var(--serif);color:var(--navy);font-size:clamp(1.4rem,3.5vw,1.9rem)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1rem}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:.7rem 1rem;box-shadow:var(--shadow)}
+.stat b{font-family:var(--serif);font-size:1.6rem;color:var(--navy);display:block;line-height:1.2}
+.stat span{font-size:.82rem;color:var(--mute)}
+.stat.pink{background:var(--pink-bg);border-color:var(--pink)}.stat.green{background:var(--green-soft);border-color:#9AE6B4}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s}
+.typetabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.8rem}
+.typetabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.3rem 1rem;font-weight:700;cursor:pointer}
+.typetabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.typetabs button[data-t=TC].on{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.typetabs button[data-t=RC].on{background:var(--blue);border-color:var(--blue)}
+.typetabs button[data-t=Quant].on{background:var(--purple);border-color:var(--purple)}
+.typetabs .c{font-size:.75rem;opacity:.8;margin-left:3px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.toolbar input,.toolbar select{width:auto}
+.toolbar input[type=search]{flex:1;min-width:180px}
+.seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:none;background:none;padding:.18rem .8rem;font-weight:700;cursor:pointer;font-size:.85rem}
+.seg button+button{border-left:1.5px solid var(--navy)}
+.seg button.on{background:var(--navy);color:#fff}
+.seg.status button.on.r{background:var(--pink);color:var(--navy)}
+.seg.status button.on.m{background:var(--green);color:#fff}
+.mc{background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--yellow);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.mc.RC{border-left-color:var(--blue)}.mc.Quant{border-left-color:var(--purple)}
+.mc.MASTERED{opacity:.85}
+.mc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:.5rem}
+.mc .date{font-size:.78rem;color:var(--mute)}
+.qtext{white-space:pre-wrap;font-weight:500;background:var(--bg);border-radius:8px;padding:.6rem .8rem;max-height:220px;overflow:auto}
+.qopts{white-space:pre-wrap;color:var(--mute);font-size:.92rem;margin-top:.3rem}
+.ansline{margin:.6rem 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ansline .correct{background:var(--green-soft);color:#22543D;border-radius:6px;padding:0 .5rem;font-weight:700}
+.ansline .mine{background:#FFF5F5;color:#C53030;border-radius:6px;padding:0 .5rem}
+.hidden-ans{filter:blur(6px);cursor:pointer;user-select:none}
+.note{min-height:70px;background:var(--cream);border-color:var(--pink)}
+.saved{font-size:.78rem;color:var(--green);margin-left:6px;opacity:0;transition:opacity .3s}.saved.show{opacity:1}
+.mfoot{display:flex;justify-content:flex-end;gap:6px;margin-top:.6rem}
+
+/* Vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.vc{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.35rem;position:relative}
+.vc .w{font-family:var(--serif);font-size:1.35rem;color:var(--navy);font-weight:900;line-height:1.2}
+.vc .meta{font-size:.82rem;color:var(--mute)}
+.vc .zh{font-weight:700;border-radius:6px;padding:.1rem .4rem;background:var(--yellow-soft);transition:filter .2s}
+.vc .zh.cover{filter:blur(6px);cursor:pointer;user-select:none}
+.vc .en,.vc .ex,.vc .rt{font-size:.85rem}
+.vc .ex{color:var(--mute);font-style:italic}
+.vc .rt{color:var(--purple)}
+.vc .sy{font-size:.83rem}
+.vc .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.4rem;border-top:1px dashed var(--line);gap:6px;flex-wrap:wrap}
+.lv{display:inline-flex;gap:2px}
+.lv button{border:none;background:none;cursor:pointer;font-size:1rem;color:#CBD5E0;padding:0 1px}
+.lv button.on{color:var(--yellow)}
+.lvtag{font-size:.72rem;border-radius:6px;padding:0 6px;font-weight:700}
+.lv0{background:#EDF2F7;color:var(--mute)}.lv1{background:#FED7E2;color:#97266D}.lv2{background:var(--yellow-soft);color:#744210}.lv3{background:var(--green-soft);color:#22543D}
+.dict{position:relative}
+.dres{margin-top:.5rem;display:grid;gap:6px}
+.dres .r{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:8px;padding:.35rem .7rem;background:#fff}
+.dres .r button.w{background:none;border:none;font-weight:700;color:var(--navy);cursor:pointer;text-align:left}
+.dres .r .z{color:var(--mute);font-size:.85rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Flashcard study mode */
+.study{max-width:620px;margin:0 auto}
+.prog{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-bottom:.4rem}
+.fc{perspective:1200px;height:340px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:2px solid var(--navy);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.4rem;box-shadow:0 6px 0 var(--pink)}
+.fc .front{background:#fff}
+.fc .front .w{font-family:var(--serif);font-size:clamp(2rem,7vw,3rem);color:var(--navy);font-weight:900}
+.fc .back{background:var(--pink-bg);transform:rotateY(180deg);gap:.4rem;overflow:auto;justify-content:flex-start}
+.fc .back .zh{font-size:1.4rem;font-weight:700;color:var(--navy)}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1rem}
+.rate button{border:2px solid;border-radius:10px;padding:.55rem;font-weight:700;cursor:pointer;background:#fff}
+.rate .r1{border-color:#D53F8C;color:#97266D}.rate .r1:hover{background:#FED7E2}
+.rate .r2{border-color:var(--yellow);color:#744210}.rate .r2:hover{background:var(--yellow-soft)}
+.rate .r3{border-color:var(--green);color:#22543D}.rate .r3:hover{background:var(--green-soft)}
+.kbd{font-size:.75rem;color:var(--mute);text-align:center;margin-top:.6rem}
+kbd{background:#EDF2F7;border:1px solid #CBD5E0;border-radius:4px;padding:0 4px;font-size:.75rem}
+
+/* About / spec */
+.spec{width:100%;border-collapse:collapse;font-size:.92rem}
+.spec th{background:var(--navy);color:#fff;text-align:left;padding:.5rem .7rem;font-weight:700}
+.spec td{border-bottom:1px solid var(--line);padding:.55rem .7rem;vertical-align:top}
+.spec td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.ok{color:var(--green);font-weight:700}
+.timeline{border-left:3px solid var(--pink);margin-left:.5rem;padding-left:1.2rem}
+.timeline li{list-style:none;position:relative;margin-bottom:1rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.2rem - 8px);top:.45rem;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.timeline li.now::before{background:var(--yellow);border-color:var(--navy)}
+.timeline b{color:var(--navy)}
+.timeline p{font-size:.9rem;color:var(--text)}
+.timeline .why{color:var(--mute);font-size:.85rem}
+
+/* Modal & toast */
+.modal{position:fixed;inset:0;background:rgba(26,54,93,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:16px;border:2px solid var(--navy);box-shadow:0 8px 0 var(--pink);width:min(560px,100%);max-height:88vh;overflow:auto;padding:1.4rem}
+.modal h3{font-family:var(--serif);color:var(--navy);font-size:1.3rem;margin-bottom:.4rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--mute)}
+.mrow{display:flex;justify-content:flex-end;gap:8px;margin-top:1rem;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:.6rem 1.2rem;border-radius:999px;font-weight:700;z-index:200;transition:transform .3s;box-shadow:0 4px 0 var(--yellow);max-width:calc(100% - 32px);text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+footer{border-top:3px solid var(--navy);background:#fff;padding:1rem 16px;font-size:.84rem;color:var(--mute)}
+footer .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.tab .lbl{display:none}.tab{padding:.45rem .7rem}.keybtn .lbl{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo"><b>GRE</b> Master Pro</div>
+<header><div class="nav">
+  <a class="logo" href="#solver"><i class="fa-solid fa-graduation-cap"></i><span>GRE Smart Prep Hub<small>GRE 智慧互動解題平台</small></span></a>
   <nav>
-    <button class="tab active" data-tab="solver">解題</button>
-    <button class="tab" data-tab="notebook">錯題本</button>
-    <button class="tab" data-tab="vocab">單字書</button>
-    <button class="gear" id="gear">API Key</button>
+    <button class="tab active" data-tab="solver" title="即時解題"><i class="fa-solid fa-wand-magic-sparkles"></i><span class="lbl">即時解題</span></button>
+    <button class="tab" data-tab="notebook" title="錯題本"><i class="fa-solid fa-book-bookmark"></i><span class="lbl">錯題本</span><span class="badge" id="navM">0</span></button>
+    <button class="tab" data-tab="vocab" title="單字書"><i class="fa-solid fa-layer-group"></i><span class="lbl">單字書</span><span class="badge" id="navV">0</span></button>
+    <button class="tab" data-tab="about" title="規格對照"><i class="fa-solid fa-clipboard-check"></i><span class="lbl">規格對照</span></button>
+    <button class="keybtn" id="keyBtn" title="設定 API Key"><i class="fa-solid fa-key"></i><span class="lbl" id="keyLbl">API Key</span></button>
   </nav>
-</header>
+</div></header>
 
-<div class="container">
-  <section id="solver" class="pane active">
-    <div class="hero">
-      <svg class="deco sp" viewBox="0 0 48 48"><path d="M24 2c2 12 10 20 22 22-12 2-20 10-22 22-2-12-10-20-22-22C14 22 22 14 24 2z" fill="#fff" stroke="#1E1B3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
-      <svg class="deco sq" viewBox="0 0 120 24"><path d="M2 12c10-14 18 14 28 0s18 14 28 0 18 14 28 0 18 14 28 0" fill="none" stroke="#1E1B3A" stroke-width="5" stroke-linecap="round"/></svg>
-      <span class="sticker">GRE 解題助手</span>
-      <h1>不會的題目，丟進來就好。</h1>
-      <p>貼上文字或截圖，立刻取得中文逐空解析、整題翻譯與單字整理。</p>
-    </div>
-    <div class="grid">
-      <div>
-        <label for="model">AI 模型</label>
-        <select id="model"></select><div class="hint" id="hint"></div>
-        <label for="qType">題型</label>
-        <select id="qType">
-          <option value="TC">填空題（Text Completion / Sentence Equivalence）</option>
-          <option value="RC">閱讀理解（Reading Comprehension）</option>
-          <option value="Quant">數量推理（Quantitative Reasoning）</option>
-        </select>
-        <label for="q">題目 <span class="sub">貼上文字或上傳截圖</span></label>
-        <textarea id="q" placeholder="貼上完整題目；閱讀題請連同文章一起貼"></textarea>
-        <div class="drop" id="drop">點擊上傳截圖，或直接 Ctrl/⌘+V 貼上</div>
+<main class="container">
+<!-- ================= 模組 A：即時解題 ================= -->
+<section id="solver" class="pane active">
+  <div class="hero">
+    <h1>不會的 GRE 題目，丟進來就好。</h1>
+    <p>貼上題目（或截圖），立即得到繁體中文翻譯、逐空解析與考點單字；系統同時用 <b>Mason 2,077 字庫</b>與<b>同義詞組</b>即時掃描題目，不需 API 也能使用。</p>
+    <div class="steps"><span><b>1</b> 選題型</span><span><b>2</b> 貼題目</span><span><b>3</b> 看即時考點掃描</span><span><b>4</b> AI 深度解析</span><span><b>5</b> 一鍵存錯題／單字</span></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-t"><i class="fa-solid fa-pen-to-square"></i>輸入題目</div>
+        <label style="margin-top:0">題型</label>
+        <div class="typeseg" id="typeSeg">
+          <button data-t="TC" class="on">填空<small>TC / SE</small></button>
+          <button data-t="RC">閱讀<small>Reading</small></button>
+          <button data-t="Quant">數學<small>Quant</small></button>
+        </div>
+        <div class="samples" id="samples"><span class="sub" style="align-self:center">沒有題目？載入範例：</span></div>
+
+        <label for="q">題目 <span class="sub">貼上文字，或上傳／Ctrl+V 貼上截圖</span></label>
+        <textarea id="q" placeholder="貼上完整題目；閱讀題請連同文章一起貼上"></textarea>
+        <div class="drop" id="drop"><i class="fa-regular fa-image"></i> 點擊或拖曳上傳題目截圖（也可直接 Ctrl/⌘+V）</div>
         <input type="file" id="file" accept="image/*" hidden>
-        <div id="prevWrap"><img id="prev" alt="題目截圖"> <button class="btn line sm" id="rmImg">移除</button></div>
-        <label for="opts">答案選項 <span class="sub">選填</span></label>
-        <input type="text" id="opts" placeholder="A) ubiquitous  B) ephemeral  C) equivocal ...">
-        <label for="mine">我的答案 <span class="sub">選填，AI 會指出你錯在哪</span></label>
-        <input type="text" id="mine" placeholder="例如：B，因為我覺得空格是負面語氣">
-        <div style="margin-top:1.3rem"><button class="btn gold" id="go">開始解析</button></div>
-        <div class="dbs" id="dbstatus"></div>
+        <div id="prevWrap"><img id="prev" alt="題目截圖預覽"><button class="btn line sm" id="rmImg"><i class="fa-solid fa-xmark"></i>移除</button></div>
+
+        <label for="opts">答案選項 <span class="sub">選填，等義填空題建議填寫，系統會自動偵測同義配對</span></label>
+        <textarea id="opts" style="min-height:60px" placeholder="A) abstruse  B) engaging  C) succinct ..."></textarea>
+        <label for="mine">我的答案 <span class="sub">選填，AI 會診斷你的盲點</span></label>
+        <input type="text" id="mine" placeholder="例如：D，因為我覺得空格是正面語氣">
+
+        <label for="model">AI 模型</label>
+        <div class="row"><select id="model" class="grow"></select></div>
+        <input type="text" id="customModel" placeholder="輸入模型 ID，例如 gemini-2.5-flash" style="display:none;margin-top:6px">
+        <div class="hint" id="hint"></div>
+        <div class="row" style="margin-top:1rem">
+          <button class="btn big" id="go"><i class="fa-solid fa-bolt"></i><span id="goLbl">開始解析</span></button>
+          <button class="btn line" id="clear"><i class="fa-solid fa-eraser"></i>清空</button>
+        </div>
+        <div class="status" id="dbstatus"><span class="dot"></span>字庫載入中…</div>
       </div>
-      <div id="result" class="out"><p class="empty">解題區與補充區會顯示在這裡</p></div>
-    </div>
-  </section>
 
-  <section id="notebook" class="pane"><div class="card">
-    <div class="card-h"><span>我的錯題本</span><button class="btn line" id="exp">備份匯出</button></div>
-    <div class="filters" id="filters">
-      <button class="chipbtn" data-f="REVIEW">需再複習 <span id="cntR"></span></button>
-      <button class="chipbtn" data-f="MASTERED">已掌握 <span id="cntM"></span></button>
+      <div class="card" id="scanCard">
+        <div class="card-t"><i class="fa-solid fa-magnifying-glass-chart"></i>即時考點掃描 <span class="sub">本機比對，不需 API，邊打字邊更新</span></div>
+        <div id="scan"><p class="sub">輸入題目後，這裡會標出轉折／因果訊號字與 Mason 字庫單字（紫色底線，可點開看字根）。</p></div>
+      </div>
     </div>
-    <div id="mlist"></div>
-  </div></section>
 
-  <section id="vocab" class="pane"><div class="card">
-    <div class="card-h"><span>我的單字書</span><button class="btn line" id="cover">全部翻面</button></div>
-    <input type="text" id="vs" placeholder="搜尋單字、中文意思或字根">
+    <div class="card out" id="result">
+      <div class="empty"><i class="fa-solid fa-feather-pointed"></i>解析結果會顯示在這裡<br><span class="sub">還沒有 API Key？點左邊的「範例題」即可體驗完整流程（示範模式）。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 模組 B：錯題本 ================= -->
+<section id="notebook" class="pane">
+  <div class="pagehead"><h2><i class="fa-solid fa-book-bookmark"></i> 我的錯題本</h2>
+    <div class="row">
+      <button class="btn yellow" id="addManual"><i class="fa-solid fa-plus"></i>手動新增錯題</button>
+      <button class="btn line" id="exp"><i class="fa-solid fa-download"></i>匯出備份</button>
+      <button class="btn line" id="impBtn"><i class="fa-solid fa-upload"></i>匯入備份</button>
+      <input type="file" id="impFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <div class="stats" id="mstats"></div>
+  <div class="typetabs" id="mType"></div>
+  <div class="toolbar">
+    <span class="seg" id="mStatus"><button data-s="ALL" class="on">全部</button><button data-s="REVIEW">需再複習</button><button data-s="MASTERED">已掌握</button></span>
+    <input type="search" id="mSearch" placeholder="搜尋題目、答案或筆記">
+    <select id="mSort"><option value="new">最新加入</option><option value="old">最早加入</option><option value="review">需複習優先</option></select>
+    <label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="mPractice"> 練習模式（遮住答案）</label>
+  </div>
+  <div id="mlist"></div>
+</section>
+
+<!-- ================= 模組 C：單字書 ================= -->
+<section id="vocab" class="pane">
+  <div class="pagehead"><h2><i class="fa-solid fa-layer-group"></i> 我的單字書</h2>
+    <span class="seg" id="vMode"><button data-m="list" class="on"><i class="fa-solid fa-list"></i> 列表</button><button data-m="study"><i class="fa-solid fa-clone"></i> 翻牌記憶</button></span>
+  </div>
+  <div class="stats" id="vstats"></div>
+
+  <div class="card dict" id="dictCard" style="margin-bottom:1rem">
+    <div class="card-t"><i class="fa-solid fa-book-atlas"></i>從 Mason 字庫查字並收藏 <span class="sub">可輸入英文單字、字根（如 luc、voc）或中文</span></div>
+    <input type="search" id="dictQ" placeholder="例如：luc、equivocal、譴責">
+    <div class="dres" id="dres"></div>
+  </div>
+
+  <div id="vListWrap">
+    <div class="toolbar">
+      <input type="search" id="vs" placeholder="搜尋我的單字、中文意思或字根">
+      <select id="vSort"><option value="new">收藏時間：新 → 舊</option><option value="old">收藏時間：舊 → 新</option><option value="low">熟練度：低 → 高</option><option value="high">熟練度：高 → 低</option><option value="az">字母 A → Z</option></select>
+      <select id="vLevel"><option value="ALL">全部熟練度</option><option value="0">未複習</option><option value="1">不熟</option><option value="2">有印象</option><option value="3">熟練</option></select>
+      <label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="vCover" checked> 遮蓋中文釋義</label>
+    </div>
     <div class="vgrid" id="vgrid"></div>
-  </div></section>
-</div>
+  </div>
+  <div id="vStudyWrap" style="display:none"></div>
+</section>
 
-<div class="modal" id="modal"><div>
-  <h3 id="mTitle" style="font-family:var(--display);font-size:1.4rem;margin-bottom:.6rem">API Key</h3>
-  <p style="font-size:.9rem;color:var(--mute);margin-bottom:.8rem">Key 只會存在你的瀏覽器，並直接送往 Google。請勿在公用電腦使用。<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">免費申請 Key</a></p>
-  <input type="password" id="keyIn" placeholder="貼上你的 API Key">
-  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:1rem"><button class="btn line" id="keyCancel">取消</button><button class="btn gold" id="keySave">儲存</button></div>
-</div></div>
-<footer><span>GRE Master Pro</span><span>解析由 AI 產生，答案請自行核對</span></footer>
+<!-- ================= 規格對照與開發紀錄 ================= -->
+<section id="about" class="pane">
+  <div class="pagehead"><h2><i class="fa-solid fa-clipboard-check"></i> 規格書對照與開發紀錄</h2><a class="btn line" href="./SPEC.md" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i>完整規格書 SPEC.md</a></div>
+  <div class="card">
+    <div class="card-t">規格 → 實作對照表 <span class="sub">點「試試看」直接跳到對應功能</span></div>
+    <div class="tw"><table class="spec" id="specTable"></table></div>
+  </div>
+  <div class="card">
+    <div class="card-t">AI 協作迭代紀錄 <span class="sub">每一版的問題 → 調整 → 結果</span></div>
+    <ul class="timeline" id="timeline"></ul>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer><div class="in"><span>GRE Smart Prep Hub · 資料只存在你的瀏覽器（localStorage）</span><span>AI 解析僅供參考，答案請自行核對</span></div></footer>
 
 <script>
-/* ===== Config ===== */
+/* =========================================================
+   GRE Smart Prep Hub — 單一檔案前端（HTML/CSS/JS）
+   區塊：設定 → 工具 → 字庫載入與比對 → 即時掃描 → AI 解題
+         → 錯題本 → 單字書 → 規格對照 → 初始化
+   ========================================================= */
 const CONFIG = {
-  PROXY_URL: '', // set after deploying worker.js; leave empty so each user brings their own key
-  PROXY_PROVIDERS: ['gemini'],
-  DB_URL: './assets/GRE_Mason_Full_Database_2.json'
+  MASON_URL: './assets/GRE_Mason_Full_Database.json',
+  GROUPS_URL: './assets/GRE_synonym_groups.json'
 };
-const DB_CANDIDATES = [...new Set([CONFIG.DB_URL, './GRE_Mason_Full_Database_2.json', './assets/GRE_Mason_Full_Database.json', './GRE_Mason_Full_Database.json'])];
-const PROVIDERS = { gemini: { name: 'Google Gemini' } };
-// Model IDs change often; check Google AI Studio for the current list. tier: top = strongest reasoning
+const LS = { M: 'GRE_MISTAKES_V2', V: 'GRE_MYVOCAB', MODEL: 'GRE_MODEL', CUSTOM: 'GRE_CUSTOM_MODEL', KEY: 'GRE_KEY_gemini' };
 const MODELS = [
-  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash（快速、便宜）', provider: 'gemini', vision: true, tier: 'mid' },
-  { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro（較準確）', provider: 'gemini', vision: true, tier: 'top' }
+  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash（快速，免費額度可用）', tier: 'mid' },
+  { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro（推理較強，數學推薦）', tier: 'top' },
+  { id: 'custom', label: '其他模型（自行輸入 ID）', tier: 'mid' }
 ];
+const TYPE_ZH = { TC: '填空 TC/SE', RC: '閱讀 RC', Quant: '數學 Quant' };
+const LEVEL_ZH = ['未複習', '不熟', '有印象', '熟練'];
+
+/* ---------- AI 指令與輸出格式（統一 JSON Schema，日後換模型格式不變） ---------- */
 const SYSTEM = `你是資深 GRE 名師，學生是台灣考生。學生會貼上一道 GRE 題目（可能是文字或截圖）。請全程使用繁體中文（台灣慣用語）撰寫解析，英文原文、單字與片語保留英文。
 推導規則：
-- 先在 scratch_work 完整推導（可以很長，不會直接顯示）：Quant 要列出計算並驗算；填空先找線索詞與語意方向，再逐一檢查選項。
-- 若題目資訊不完整（閱讀文章被截斷、截圖看不清），在 warnings 說明，不要亂猜。
+- 先在 scratch_work 完整推導：Quant 要列出計算並驗算；填空先找線索詞與語意方向，再逐一檢查選項。
+- 若題目資訊不完整（文章被截斷、截圖看不清），在 warnings 說明，不要亂猜。
 - Sentence Equivalence 必須給兩個答案，並說明兩者為何同義。
 輸出規則：
-- answer：最終答案。多空格請寫成「空格 1：X；空格 2：Y」。
-- parts：每個空格（或每個小題、每個解題步驟）一筆，包含：
-  - label：「空格 1」「第 2 題」「步驟 1」之類。
-  - answer：該項答案。
-  - clue：線索詞與轉折詞（例如 although、however、not only…but also），保留英文原文，並說明語意方向（正向、反向、因果、對比、遞進）。Quant 則寫考點。
-  - structure：句構分析（主要子句、從屬子句、修飾關係、空格的位置與所需詞性），2 到 3 句。Quant 則寫解法或公式。
-  - reasoning：為什麼選這個答案，並簡短說明主要干擾選項為何不對，100 字內。Quant 則寫計算與驗算。
-  - 引用原文關鍵片語時用 **粗體** 標示。
-- translation：整題（題目加選項）完整的繁體中文翻譯，通順自然。
-- vocab：題目與選項中值得學的單字與片語（最多 10 筆）。word 用原形；pos 寫詞性（adj.、n.、v.、adv.，片語寫「片語」）；meaning_zh 簡潔；synonyms 提供 2 到 4 個 GRE 常見同義字。
-- 若使用者訊息附有「Mason 字庫參考資料」，那是補充單字時的參考：題目中出現在其中的字，meaning_zh 與 synonyms 以該資料為準（可再補充更多同義字）；不在其中的字，請自行補充。
-- diagnosis：若學生提供了「我的答案」，用 2 到 3 句指出他錯在哪個思考環節；沒有則留空字串。
+- answer：最終答案。多空格寫成「空格 1：X；空格 2：Y」。
+- parts：每個空格（或小題、解題步驟）一筆：label、answer、clue（線索詞與轉折詞，保留英文並說明語意方向；Quant 寫考點）、structure（句構分析；Quant 寫解法）、reasoning（為何選它與主要干擾選項為何錯，100 字內；Quant 寫計算與驗算）。引用原文用 **粗體**。
+- translation：整題（題目加選項）完整繁體中文翻譯。
+- vocab：值得學的單字與片語（最多 10 筆），word 用原形，pos 詞性，meaning_zh 簡潔，synonyms 2–4 個 GRE 常見同義字。
+- 若訊息附有「Mason 字庫參考資料」，題目中出現在其中的字，meaning_zh 與 synonyms 以該資料為準。
+- diagnosis：若學生提供「我的答案」，用 2–3 句指出錯在哪個思考環節；沒有則留空字串。
 - 不要使用 markdown 標題、表格或條列符號。`;
 const SCHEMA = {
   type: 'object',
   properties: {
-    scratch_work: { type: 'string', description: '完整推導與計算草稿' },
-    answer: { type: 'string' },
+    scratch_work: { type: 'string' }, answer: { type: 'string' },
     parts: { type: 'array', items: { type: 'object', properties: { label: { type: 'string' }, answer: { type: 'string' }, clue: { type: 'string' }, structure: { type: 'string' }, reasoning: { type: 'string' } }, required: ['label', 'answer', 'clue', 'structure', 'reasoning'] } },
-    translation: { type: 'string', description: '整題完整繁體中文翻譯' },
+    translation: { type: 'string' },
     vocab: { type: 'array', items: { type: 'object', properties: { word: { type: 'string' }, pos: { type: 'string' }, meaning_zh: { type: 'string' }, synonyms: { type: 'array', items: { type: 'string' } } }, required: ['word', 'pos', 'meaning_zh'] } },
-    diagnosis: { type: 'string' },
-    warnings: { type: 'string' }
+    diagnosis: { type: 'string' }, warnings: { type: 'string' }
   },
   required: ['scratch_work', 'answer', 'parts', 'translation', 'vocab']
 };
 
-/* ===== 工具 ===== */
+/* ---------- 範例題與示範解析（沒有 API Key 也能體驗完整流程） ---------- */
+const SAMPLES = {
+  tc: { type: 'TC', btn: '填空 TC',
+    question: "Although the professor's lectures were often _____, filled with digressions that even her graduate students struggled to follow, her published essays were models of clarity.",
+    options: 'A) abstruse  B) engaging  C) succinct  D) pellucid  E) perfunctory', mine: 'D',
+    demo: { answer: 'A) abstruse',
+      parts: [{ label: '空格 1', answer: 'abstruse',
+        clue: '**Although** 引導讓步子句，前後語意相反（反向）。後半句 **models of clarity** 是對照線索；**digressions that even her graduate students struggled to follow** 與空格同向，補充「難以理解」。',
+        structure: '主要子句是 her published essays were models of clarity；Although 子句描述講課，空格作 were 的補語，需要形容詞；逗號後的 filled with… 修飾 lectures，具體說明空格。',
+        reasoning: '空格須與 clarity 相反並呼應「跟不上」，abstruse（深奧難懂）最貼切。pellucid 意為清晰，與後句同向，違反 although 的轉折；succinct 與「充滿離題」矛盾；engaging、perfunctory 與「難懂」無關。' }],
+      translation: '雖然這位教授的講課常常＿＿＿（深奧難懂），充滿連她的研究生都難以跟上的離題內容，但她出版的文章卻是清晰明瞭的典範。\n選項：A) 深奧難懂的　B) 引人入勝的　C) 簡潔的　D) 清澈明晰的　E) 敷衍了事的',
+      vocab: [{ word: 'abstruse', pos: 'adj.', meaning_zh: '深奧難懂的', synonyms: ['recondite', 'esoteric', 'arcane'] }, { word: 'pellucid', pos: 'adj.', meaning_zh: '清晰易懂的', synonyms: ['lucid', 'limpid', 'transparent'] }, { word: 'succinct', pos: 'adj.', meaning_zh: '簡潔的', synonyms: ['concise', 'terse', 'laconic'] }, { word: 'perfunctory', pos: 'adj.', meaning_zh: '敷衍的', synonyms: ['cursory', 'superficial'] }, { word: 'digression', pos: 'n.', meaning_zh: '離題', synonyms: ['tangent', 'excursus'] }],
+      diagnosis: '你選了 pellucid，表示你抓到了 clarity 這個線索，卻忽略 **Although** 造成的轉折：前後兩半語意相反，空格應與 clarity「相反」而不是「相同」。之後看到 although／though，先在題目上標出轉折方向再看選項。',
+      scratch_work: '1. 轉折：Although → 前後反向。\n2. 後半：essays = models of clarity（清楚）。\n3. 前半應為「不清楚」；filled with digressions… struggled to follow 同向支持。\n4. 預測空格：hard to understand。\n5. 檢查：abstruse ✓；pellucid = clear ✗（同向）；succinct ✗；engaging ✗；perfunctory ✗。', warnings: '' } },
+  se: { type: 'TC', btn: '等義 SE',
+    question: 'Though the spokesperson insisted that the agency had nothing to hide, her _____ answers left reporters more suspicious than before.',
+    options: 'A) equivocal  B) candid  C) evasive  D) forthright  E) laconic  F) belligerent', mine: '',
+    demo: { answer: 'A) equivocal、C) evasive',
+      parts: [{ label: '空格 1（選兩個）', answer: 'equivocal / evasive',
+        clue: '**Though** 表讓步轉折：發言人堅稱「沒有隱瞞」，結果記者反而 **more suspicious**，可見她的回答其實在閃躲、不清不楚。',
+        structure: '主要子句 her ___ answers left reporters more suspicious；空格修飾 answers，需要形容詞；Though 子句提供與空格相反的「表面說法」。',
+        reasoning: 'equivocal（模稜兩可）與 evasive（迴避的）都表示「不正面回答」，放入句子意思一致，構成同義配對。candid、forthright 是坦率，方向相反；laconic 只是簡短、沒有同義夥伴；belligerent（好鬥）與懷疑無關。' }],
+      translation: '儘管發言人堅稱該機構沒有任何隱瞞，她＿＿＿的回答卻讓記者比之前更加懷疑。\n選項：A) 模稜兩可的　B) 坦率的　C) 迴避的　D) 直率的　E) 簡短的　F) 好鬥的',
+      vocab: [{ word: 'equivocal', pos: 'adj.', meaning_zh: '模稜兩可的', synonyms: ['ambiguous', 'evasive', 'vague'] }, { word: 'evasive', pos: 'adj.', meaning_zh: '迴避的、閃爍其詞的', synonyms: ['equivocal', 'elusive'] }, { word: 'candid', pos: 'adj.', meaning_zh: '坦率的', synonyms: ['forthright', 'frank'] }, { word: 'laconic', pos: 'adj.', meaning_zh: '簡短的、言簡意賅的', synonyms: ['terse', 'succinct'] }, { word: 'belligerent', pos: 'adj.', meaning_zh: '好鬥的', synonyms: ['bellicose', 'pugnacious'] }],
+      diagnosis: '',
+      scratch_work: '1. SE 先不看選項，預測空格：不清楚、閃躲的（因 Though + more suspicious）。\n2. 找同義配對：equivocal ≈ evasive；candid ≈ forthright（方向相反，排除）。\n3. laconic、belligerent 無配對且語意不符。\n4. 答案 A、C。', warnings: '' } },
+  rc: { type: 'RC', btn: '閱讀 RC',
+    question: 'Early naturalists assumed that the bright coloration of poison dart frogs served chiefly to attract mates. Later field studies, however, showed that predators which once sampled a brightly colored frog subsequently avoided similar prey, suggesting that the colors function primarily as a warning. Yet this explanation, too, may be incomplete: some species are vividly colored even though they carry only trace amounts of toxin.\n\nThe author mentions species that "carry only trace amounts of toxin" primarily in order to',
+    options: 'A) refute the claim that predators learn to avoid brightly colored prey\nB) suggest that the warning hypothesis does not fully account for frog coloration\nC) support the view of early naturalists about mate attraction\nD) demonstrate that toxicity and coloration are unrelated\nE) argue that field studies of frogs are methodologically flawed', mine: 'A',
+    demo: { answer: 'B',
+      parts: [{ label: '第 1 題', answer: 'B',
+        clue: '第三句以 **Yet this explanation, too, may be incomplete** 開頭：Yet 表轉折，too 表示「警告假說」也跟前一個說法一樣不完整。',
+        structure: '文章結構：早期假說（求偶）→ however 修正為警告假說 → Yet 指出警告假說仍有例外。題目問的片語是冒號後的證據。',
+        reasoning: '毒性極低卻仍鮮豔的物種，用來說明警告假說「無法完全解釋」體色，對應 B。A 過強：作者沒否定捕食者會學習；C 作者沒有回頭支持求偶說；D「完全無關」過度推論；E 文章未批評研究方法。' }],
+      translation: '早期博物學家認為，箭毒蛙鮮豔的體色主要用來吸引配偶。然而後來的野外研究顯示，曾經嘗過一隻鮮豔青蛙的捕食者，之後會避開類似的獵物，這表示顏色主要是一種警告。但這個解釋恐怕也不完整：有些物種只帶有微量毒素，體色卻依然鮮豔。\n\n作者提到「只帶有微量毒素」的物種，主要是為了：\nA) 反駁捕食者會學習避開鮮豔獵物的說法\nB) 指出警告假說無法完全解釋青蛙的體色\nC) 支持早期博物學家關於吸引配偶的觀點\nD) 證明毒性與體色毫無關聯\nE) 主張青蛙的野外研究方法有缺陷',
+      vocab: [{ word: 'coloration', pos: 'n.', meaning_zh: '（生物的）體色、著色', synonyms: ['pigmentation', 'coloring'] }, { word: 'subsequently', pos: 'adv.', meaning_zh: '隨後', synonyms: ['afterward', 'later'] }, { word: 'refute', pos: 'v.', meaning_zh: '駁斥', synonyms: ['rebut', 'disprove'] }, { word: 'account for', pos: '片語', meaning_zh: '解釋、說明', synonyms: ['explain'] }, { word: 'trace amount', pos: '片語', meaning_zh: '微量', synonyms: ['minute quantity'] }],
+      diagnosis: '你選 A，是把「警告假說不完整」誤讀成「警告假說是錯的」。作者用 **too, may be incomplete** 表達的是「補充例外」而非「全盤否定」；RC 選項中的 refute、unrelated 這類強烈字眼，要特別檢查原文是否有同等強度的證據。',
+      scratch_work: '功能題：問作者為何提到某細節。\n1. 定位：第三句冒號後。\n2. 冒號前 = 主張：this explanation (warning) may be incomplete。\n3. 冒號後 = 支持該主張的例證。\n4. 選項中只有 B = does not fully account for。', warnings: '' } },
+  quant: { type: 'Quant', btn: '數學 QC',
+    question: 'x > 0\nQuantity A: (x + 1)²\nQuantity B: x² + 1',
+    options: 'A) Quantity A is greater\nB) Quantity B is greater\nC) The two quantities are equal\nD) The relationship cannot be determined from the information given', mine: 'D',
+    demo: { answer: 'A) Quantity A is greater',
+      parts: [
+        { label: '步驟 1', answer: '展開', clue: '數量比較（Quantitative Comparison）＋完全平方公式。', structure: '(x + 1)² = x² + 2x + 1。', reasoning: 'A 展開後為 x² + 2x + 1，B 為 x² + 1。' },
+        { label: '步驟 2', answer: '兩邊同減', clue: 'QC 技巧：兩邊同加減相同的量，大小關係不變。', structure: '兩邊同減 x² + 1：A 變成 2x，B 變成 0。', reasoning: '比較 2x 與 0。' },
+        { label: '步驟 3', answer: 'A 較大', clue: '題目條件 **x > 0**。', structure: 'x > 0 ⇒ 2x > 0。', reasoning: '驗算：x = 1 時 A = 4、B = 2；x = 0.1 時 A = 1.21、B = 1.01，皆為 A 大。' }],
+      translation: '已知 x > 0\n數量 A：(x + 1)²\n數量 B：x² + 1\nA) 數量 A 較大　B) 數量 B 較大　C) 兩者相等　D) 無法由已知資訊判斷',
+      vocab: [{ word: 'quantity', pos: 'n.', meaning_zh: '數量', synonyms: ['amount'] }, { word: 'cannot be determined', pos: '片語', meaning_zh: '無法判斷', synonyms: ['indeterminate'] }],
+      diagnosis: '你選 D，可能是擔心 x 的值不固定。但只要化簡後的差（2x）在條件 x > 0 下**恆為正**，答案就是確定的。選 D 前，先試著把兩邊化簡到只剩一個式子，再看條件能否決定正負。',
+      scratch_work: 'A − B = (x² + 2x + 1) − (x² + 1) = 2x > 0（因 x > 0）。\n代入檢查：x=1 → 4 vs 2；x=0.1 → 1.21 vs 1.01；x=100 → 10201 vs 10001。答案 A。', warnings: '' } }
+};
+
+/* ---------- 工具 ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const uniq = a => [...new Map(a.filter(Boolean).map(x => [String(x).toLowerCase(), x])).values()];
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { alert('瀏覽器儲存空間已滿或被停用'); } };
-let mistakes = load('GRE_MISTAKES_V2', []), myVocab = load('GRE_MYVOCAB', []), mason = [], dbMap = new Map(), lastAi = null, lastMeta = null, imgData = null, filter = 'ALL';
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast('瀏覽器儲存空間已滿或被停用'); } };
+const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const fmtDate = t => { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
+const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
+let toastT;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+function openModal(html) { $('modalBox').innerHTML = html; $('modal').classList.add('show'); $('modalBox').querySelector('input,textarea,button')?.focus(); }
+function closeModal() { $('modal').classList.remove('show'); }
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-/* ===== 分頁 / 設定 ===== */
-document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tab,.pane').forEach(e => e.classList.remove('active'));
-  b.classList.add('active'); $(b.dataset.tab).classList.add('active');
-});
-const openModal = () => {
-  const p = curModel().provider;
-  $('mTitle').textContent = PROVIDERS[p].name + ' API Key';
-  $('keyIn').value = localStorage.getItem(keyName(p)) || ''; $('modal').style.display = 'flex';
-};
-$('gear').onclick = openModal;
-$('keyCancel').onclick = () => $('modal').style.display = 'none';
-$('keySave').onclick = () => { const k = $('keyIn').value.trim(); if (!k) return; localStorage.setItem(keyName(curModel().provider), k); $('modal').style.display = 'none'; };
-if (CONFIG.PROXY_URL) $('gear').style.display = 'none';
-
-/* ===== 圖片 ===== */
-function loadImg(f) {
-  const fr = new FileReader();
-  fr.onload = () => {
-    const im = new Image();
-    im.onload = () => {
-      const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
-      c.width = im.width * s; c.height = im.height * s;
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      const url = c.toDataURL('image/jpeg', .85);
-      imgData = url.split(',')[1]; $('prev').src = url; $('prevWrap').style.display = 'block'; updateHint();
-    };
-    im.src = fr.result;
-  };
-  fr.readAsDataURL(f);
+/* ---------- 分頁（支援網址 #hash） ---------- */
+function goTab(id) {
+  if (!$(id)) id = 'solver';
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === id));
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  window.scrollTo({ top: 0 });
 }
-$('drop').onclick = () => $('file').click();
-$('file').onchange = e => e.target.files[0] && loadImg(e.target.files[0]);
-$('rmImg').onclick = () => { imgData = null; $('prevWrap').style.display = 'none'; $('file').value = ''; updateHint(); };
-document.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (f) loadImg(f); });
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => goTab(b.dataset.tab));
+window.addEventListener('hashchange', () => goTab(location.hash.slice(1)));
 
-/* ===== 多模型呼叫 ===== */
-const toGemini = s => Array.isArray(s) ? s.map(toGemini) : (s && typeof s === 'object')
-  ? Object.fromEntries(Object.entries(s).filter(([k]) => k !== 'description').map(([k, v]) => [k, k === 'type' ? String(v).toUpperCase() : toGemini(v)])) : s;
-const curModel = () => MODELS.find(m => m.id === $('model').value) || MODELS[0];
-const keyName = p => 'GRE_KEY_' + p;
-
-const ADAPTERS = {
-  gemini: {
-    url: m => `https://generativelanguage.googleapis.com/v1beta/models/${m.id}:generateContent`,
-    headers: k => ({ 'x-goog-api-key': k }),
-    body: (m, qType, text) => ({
-      systemInstruction: { parts: [{ text: SYSTEM }] },
-      contents: [{ role: 'user', parts: [...(imgData ? [{ inlineData: { mimeType: 'image/jpeg', data: imgData } }] : []), { text }] }],
-      generationConfig: { maxOutputTokens: qType === 'Quant' ? 32000 : 16000, responseMimeType: 'application/json', responseSchema: toGemini(SCHEMA) }
-    }),
-    parse: data => {
-      if (data.promptFeedback?.blockReason) throw new Error('題目被安全過濾擋下：' + data.promptFeedback.blockReason);
-      const c = data.candidates?.[0];
-      if (c?.finishReason === 'MAX_TOKENS') throw new Error('回答被截斷（題目太長或太複雜），請縮短後重試');
-      return (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
-    }
-  }
-};
-
-function normalize(a) {
-  const s = v => Array.isArray(v) ? v.map(s).join(', ') : v == null ? '' : typeof v === 'string' ? v : JSON.stringify(v);
-  const arr = v => Array.isArray(v) ? v : [];
-  return {
-    scratch_work: s(a.scratch_work), translation: s(a.translation), answer: s(a.answer), diagnosis: s(a.diagnosis), warnings: s(a.warnings),
-    parts: arr(a.parts).map(p => ({ label: s(p?.label), answer: s(p?.answer), clue: s(p?.clue), structure: s(p?.structure), reasoning: s(p?.reasoning) })),
-    vocab: arr(a.vocab).filter(v => v?.word).map(v => ({ word: s(v.word), pos: s(v.pos), meaning_zh: s(v.meaning_zh), synonyms: arr(v.synonyms).map(s) }))
-  };
+/* =========================================================
+   字庫：Mason 2,077 字 + 同義詞組（assets/*.json）
+   ========================================================= */
+let mason = [], dbMap = new Map(), groups = [], groupIdx = new Map();
+function normMason(raw) {
+  const list = raw?.pdf_mason2000_data?.data || (Array.isArray(raw) ? raw : raw?.words || []);
+  return list.filter(x => x && x.word).map(x => {
+    let zh = String(x.definition_zh || '').trim(), syn = [];
+    const k = zh.indexOf('[類]');
+    if (k >= 0) { syn = zh.slice(k + 3).split(/[,;，；、]/).map(s => s.trim()).filter(s => /^[a-z][a-z -]*$/i.test(s)); zh = zh.slice(0, k).trim(); }
+    let en = String(x.definition_en || '').trim(), pos = '';
+    const pm = en.match(/^\(?\s*(adj|adv|n|v|vt|vi|prep|conj)\s*\.\)?\s*/i);
+    if (pm) { pos = pm[1].toLowerCase() + '.'; en = en.slice(pm[0].length).trim(); }
+    const ri = String(x.root_info || '').replace(/\s+/g, ' ');
+    const root = (ri.match(/\[字根\]\s*(.*?)(\[提示\]|$)/) || [])[1]?.trim() || '';
+    const rootHint = (ri.match(/\[提示\]\s*(.*)$/) || [])[1]?.trim() || '';
+    return { word: String(x.word).trim(), phonetic: String(x.phonetic || '').trim(), zh, en, pos, root, rootHint, example: String(x.example || '').trim(), syn };
+  });
 }
-
-async function callAI(m, qType, text) {
-  const A = ADAPTERS[m.provider], body = A.body(m, qType, text);
-  let url, headers = { 'content-type': 'application/json' };
-  if (CONFIG.PROXY_URL) { url = CONFIG.PROXY_URL; body.provider = m.provider; body.model = m.id; }
-  else {
-    const key = localStorage.getItem(keyName(m.provider));
-    if (!key) { openModal(); throw new Error(`請先設定 ${PROVIDERS[m.provider].name} 的 API Key`); }
-    url = A.url(m); Object.assign(headers, A.headers(key));
-  }
-  const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error?.message || (typeof data.error === 'string' ? data.error : `API 錯誤 (${r.status})`));
-  let out = A.parse(data);
-  if (typeof out === 'string') {
-    out = out.replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
-    try { out = JSON.parse(out); } catch { throw new Error('模型回傳格式錯誤，請重試或換一個模型'); }
-  }
-  if (!out || typeof out !== 'object') throw new Error('模型沒有回傳內容，請重試');
-  out = normalize(out); out.qType = qType;
-  if (!out.answer) throw new Error('模型沒有給出答案，請重試或換一個更強的模型');
-  return out;
-}
-
-/* ===== Model picker / hints ===== */
-function updateHint() {
-  const m = curModel(), msgs = [];
-  if ($('qType').value === 'Quant' && m.tier !== 'top') msgs.push('數學題建議改用 Pro 模型，準確度較高。');
-  if (imgData && !$('q').value.trim()) msgs.push('只有截圖時，AI 無法參考 Mason 字庫；若想要字庫補充，請一併貼上題目文字。');
-  $('hint').textContent = msgs.join(' ');
-}
-(function initModels() {
-  const list = MODELS.filter(m => !CONFIG.PROXY_URL || CONFIG.PROXY_PROVIDERS.includes(m.provider));
-  $('model').innerHTML = list.map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('');
-  const saved = localStorage.getItem('GRE_MODEL');
-  if (saved && list.some(m => m.id === saved)) $('model').value = saved;
-  $('model').onchange = () => { localStorage.setItem('GRE_MODEL', $('model').value); updateHint(); };
-  $('qType').onchange = updateHint; $('q').oninput = updateHint;
-  updateHint();
-})();
-
-/* ===== Mason reference lookup (the deck is reference data for the AI, not shown as flashcards) ===== */
 const variants = t => {
   const v = new Set([t]);
-  for (const [re, to] of [[/ies$/, 'y'], [/ied$/, 'y'], [/(es|ed)$/, ''], [/[sd]$/, ''], [/ing$/, ''], [/ing$/, 'e'], [/ly$/, ''], [/ally$/, 'al'], [/ness$/, '']]) if (re.test(t)) v.add(t.replace(re, to));
+  for (const [re, to] of [[/ies$/, 'y'], [/ied$/, 'y'], [/es$/, ''], [/ed$/, ''], [/ed$/, 'e'], [/s$/, ''], [/d$/, ''], [/ing$/, ''], [/ing$/, 'e'], [/ally$/, 'al'], [/ily$/, 'y'], [/ly$/, ''], [/ness$/, ''], [/ity$/, 'e'], [/ity$/, '']]) if (re.test(t)) v.add(t.replace(re, to));
   return [...v];
 };
 const findMason = w => { for (const x of variants(String(w).toLowerCase().trim())) if (dbMap.has(x)) return dbMap.get(x); return null; };
-function masonRefs(text) {
-  const low = text.toLowerCase(), found = new Map();
-  for (const t of low.match(/[a-z][a-z'-]{3,}/g) || []) { const m = findMason(t); if (m) found.set(m.word.toLowerCase(), m); }
-  for (const p of phrases) if (low.includes(p.word.toLowerCase())) found.set(p.word.toLowerCase(), p);
-  return [...found.values()].slice(0, 60);
+const groupsOf = w => { const out = new Set(); for (const x of variants(String(w).toLowerCase().trim())) (groupIdx.get(x) || []).forEach(g => out.add(g)); return [...out]; };
+
+async function fetchJson(u) { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+function setMason(raw, note = '') {
+  mason = normMason(raw);
+  dbMap = new Map(mason.map(w => [w.word.toLowerCase(), w]));
+  updateDbStatus(note);
+}
+function setGroups(raw) {
+  groups = (raw?.groups || []).map(g => ({ ...g, words: g.words.map(w => w.toLowerCase()) }));
+  groupIdx = new Map();
+  groups.forEach(g => g.words.forEach(w => groupIdx.set(w, [...(groupIdx.get(w) || []), g])));
+  updateDbStatus();
+}
+function updateDbStatus(note = '') {
+  const ok = mason.length > 0;
+  $('dbstatus').innerHTML = ok
+    ? `<span class="dot ok"></span>Mason 字庫 ${mason.length.toLocaleString()} 字、同義詞組 ${groups.length} 組已載入 ${note}`
+    : `<span class="dot bad"></span>Mason 字庫未載入（AI 仍可解題）。${location.protocol === 'file:' ? '直接從硬碟開啟時瀏覽器會擋下讀檔，請改用 GitHub Pages 或本機伺服器，或' : ''}
+       <button class="btn line sm" onclick="$('dbfile').click()">手動選擇 JSON</button><input type="file" id="dbfile" accept=".json" hidden onchange="importDb(this.files[0])">`;
+}
+async function importDb(f) {
+  if (!f) return;
+  try { const raw = JSON.parse(await f.text()); if (raw?.groups) setGroups(raw); else setMason(raw, '（手動載入）'); if (!mason.length) throw new Error('找不到單字資料'); liveScan(); }
+  catch (e) { toast('無法讀取：' + e.message); }
+}
+
+/* =========================================================
+   即時考點掃描：訊號字（轉折/因果/延續/否定）＋ Mason 字＋同義配對
+   ========================================================= */
+const SIGNALS = {
+  contrast: { zh: '轉折／對比', words: ['although', 'though', 'even though', 'however', 'but', 'yet', 'despite', 'in spite of', 'nevertheless', 'nonetheless', 'while', 'whereas', 'rather than', 'instead', 'paradoxically', 'ironically', 'surprisingly', 'unlike', 'on the contrary', 'notwithstanding', 'far from', 'contrary to'] },
+  cause: { zh: '因果', words: ['because', 'since', 'thus', 'therefore', 'hence', 'consequently', 'as a result', 'due to', 'owing to', 'so that', 'accordingly', 'given that'] },
+  cont: { zh: '延續／遞進', words: ['moreover', 'furthermore', 'in addition', 'indeed', 'in fact', 'not only', 'also', 'similarly', 'likewise', 'as well as', 'too'] },
+  neg: { zh: '否定／隱性否定', words: ['not', 'never', 'hardly', 'scarcely', 'barely', 'seldom', 'rarely', 'fail to', 'failed to', 'lack', 'lacks', 'without', 'no longer'] }
+};
+const SIG_MAP = new Map(); Object.entries(SIGNALS).forEach(([k, v]) => v.words.forEach(w => SIG_MAP.set(w, k)));
+const SIG_RE = new RegExp(`\\b(${[...SIG_MAP.keys()].sort((a, b) => b.length - a.length).map(w => w.replace(/ /g, '\\s+')).join('|')})\\b|[A-Za-z][A-Za-z'-]*`, 'gi');
+
+function scanText(text) {
+  const sigs = {}, words = new Map();
+  let html = '', last = 0;
+  const src = text.slice(0, 6000);
+  for (const m of src.matchAll(SIG_RE)) {
+    html += esc(src.slice(last, m.index)); last = m.index + m[0].length;
+    if (m[1]) { const k = SIG_MAP.get(m[1].toLowerCase().replace(/\s+/g, ' ')); (sigs[k] ||= new Set()).add(m[1].toLowerCase()); html += `<span class="sig ${k}">${esc(m[0])}</span>`; continue; }
+    const tok = m[0].replace(/'s$/i, ''), entry = tok.length >= 4 ? findMason(tok) : null;
+    if (entry) { words.set(entry.word.toLowerCase(), entry); html += `<button class="mw" data-act="word" data-w="${esc(entry.word)}">${esc(m[0])}</button>`; }
+    else html += esc(m[0]);
+  }
+  html += esc(src.slice(last));
+  return { html, sigs, words: [...words.values()] };
+}
+function optionWords(opts) {
+  return uniq((opts.match(/[A-Za-z][A-Za-z-]{2,}/g) || []).filter(w => !/^(quantity|the|and|of|is|are|greater|equal|two)$/i.test(w)));
+}
+function synPairs(words) {
+  const out = [];
+  for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) {
+    const a = words[i], b = words[j];
+    const g = groupsOf(a).find(x => groupsOf(b).includes(x));
+    const ma = findMason(a), mb = findMason(b);
+    const viaMason = (ma && ma.syn.some(s => s.toLowerCase() === b.toLowerCase())) || (mb && mb.syn.some(s => s.toLowerCase() === a.toLowerCase()));
+    if (g || viaMason) out.push({ a, b, why: g ? `同義詞組「${g.meaning_zh}」` : 'Mason 字庫 [類] 同義字' });
+  }
+  return out;
+}
+function relatedGroups(words) {
+  const hit = new Map();
+  words.forEach(w => groupsOf(w).forEach(g => { if (!hit.has(g)) hit.set(g, new Set()); hit.get(g).add(w.toLowerCase()); }));
+  return [...hit.entries()];
+}
+function groupHtml([g, hits]) {
+  return `<div style="margin-bottom:.5rem"><span class="sub">${esc(g.meaning_zh)}：</span> <span class="chips" style="display:inline-flex">${g.words.map(w => `<button class="chip ${hits.has(w) ? 'hit' : ''}" data-act="word" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</span></div>`;
+}
+function liveScan() {
+  const q = $('q').value, opts = $('opts').value;
+  if (!q.trim() && !opts.trim()) { $('scan').innerHTML = '<p class="sub">輸入題目後，這裡會標出轉折／因果訊號字與 Mason 字庫單字（紫色底線，可點開看字根）。</p>'; return; }
+  const s = scanText(q + (opts.trim() ? '\n\n' + opts : ''));
+  const sigList = Object.entries(s.sigs).map(([k, set]) => `<span class="sig ${k}">${SIGNALS[k].zh}：${[...set].join(', ')}</span>`).join(' ');
+  const ow = optionWords(opts), pairs = synPairs(ow);
+  const rel = relatedGroups([...s.words.map(w => w.word), ...ow]);
+  $('scan').innerHTML = `
+    <div class="legend"><span class="sig contrast">轉折</span><span class="sig cause">因果</span><span class="sig cont">延續</span><span class="sig neg">否定</span><span class="mw" style="cursor:default">Mason 字庫字</span></div>
+    <div class="scanbox">${s.html}</div>
+    <div class="mini-h"><i class="fa-solid fa-signs-post"></i> 邏輯訊號字</div>${sigList || '<span class="sub">沒有偵測到明顯的訊號字，請注意隱含的語意方向。</span>'}
+    <div class="mini-h"><i class="fa-solid fa-spell-check"></i> 字庫命中（${s.words.length}）</div>
+    <div class="chips">${s.words.map(w => `<button class="chip" data-act="word" data-w="${esc(w.word)}">${esc(w.word)} <span class="sub">${esc(w.zh.slice(0, 8))}</span></button>`).join('') || '<span class="sub">無</span>'}</div>
+    ${pairs.length ? `<div class="mini-h"><i class="fa-solid fa-equals"></i> 選項同義配對（等義填空 SE 考點）</div>${pairs.map(p => `<div class="pair"><b>${esc(p.a)}</b> ≈ <b>${esc(p.b)}</b> <span class="sub">— ${esc(p.why)}</span></div>`).join('')}` : ''}
+    ${rel.length ? `<div class="mini-h"><i class="fa-solid fa-diagram-project"></i> 相關同義詞組（六字真言）</div>${rel.map(groupHtml).join('')}` : ''}`;
+}
+const liveScanD = debounce(liveScan, 250);
+
+/* 單字詳細視窗（點任何紫色字／chip） */
+function wordModal(word) {
+  const m = findMason(word), gs = groupsOf(word), has = inVocab(m?.word || word);
+  openModal(`<h3><span>${esc(m?.word || word)} <span class="ph-txt">${esc(m?.phonetic || '')}</span></span><button class="x" data-close aria-label="關閉">&times;</button></h3>
+    ${m ? `<p><span class="src Mason">Mason 字庫</span> ${esc(m.pos)}</p>
+      <p style="font-size:1.1rem;font-weight:700;color:var(--navy);margin:.4rem 0">${esc(m.zh)}</p>
+      ${m.en ? `<p>${esc(m.en)}</p>` : ''}
+      ${m.root ? `<p style="color:var(--purple);margin-top:.4rem"><i class="fa-solid fa-seedling"></i> 字根：${esc(m.root)}${m.rootHint ? `<br><span class="sub">聯想提示：${esc(m.rootHint)}</span>` : ''}</p>` : ''}
+      ${m.example ? `<p class="sub" style="font-style:italic;margin-top:.4rem">例：${esc(m.example)}</p>` : ''}
+      ${m.syn.length ? `<p style="margin-top:.4rem"><b>同義字：</b>${esc(m.syn.join(', '))}</p>` : ''}`
+      : '<p class="sub">Mason 字庫中沒有這個字。</p>'}
+    ${gs.length ? `<div class="mini-h">所屬同義詞組</div>${gs.map(g => groupHtml([g, new Set([word.toLowerCase()])])).join('')}` : ''}
+    <div class="mrow"><button class="btn line" data-close>關閉</button><button class="btn yellow" data-act="addword" data-w="${esc(m?.word || word)}" ${has ? 'disabled' : ''}><i class="fa-solid fa-star"></i>${has ? '已在單字書' : '收藏到單字書'}</button></div>`);
+}
+
+/* =========================================================
+   模組 A：即時解題
+   ========================================================= */
+let curType = 'TC', imgData = null, lastAi = null, lastMeta = null, lastSavedId = null, sampleId = null;
+$('typeSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; setType(b.dataset.t); };
+function setType(t) { curType = t; document.querySelectorAll('#typeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); updateHint(); }
+$('samples').insertAdjacentHTML('beforeend', Object.entries(SAMPLES).map(([k, s]) => `<button data-s="${k}">${s.btn}</button>`).join(''));
+$('samples').onclick = e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  const s = SAMPLES[b.dataset.s]; sampleId = b.dataset.s;
+  setType(s.type); $('q').value = s.question; $('opts').value = s.options; $('mine').value = s.mine;
+  clearImg(); liveScan(); updateHint(); toast(`已載入範例：${s.btn}`);
+};
+$('clear').onclick = () => { $('q').value = $('opts').value = $('mine').value = ''; sampleId = null; clearImg(); liveScan(); updateHint(); };
+['q', 'opts'].forEach(id => $(id).addEventListener('input', () => { liveScanD(); updateHint(); }));
+$('mine').addEventListener('input', updateHint);
+
+/* 圖片上傳／貼上／拖曳 */
+function loadImg(f) {
+  const fr = new FileReader();
+  fr.onload = () => { const im = new Image(); im.onload = () => {
+    const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', .85); imgData = url.split(',')[1];
+    $('prev').src = url; $('prevWrap').style.display = 'flex'; updateHint(); toast('已加入截圖');
+  }; im.src = fr.result; };
+  fr.readAsDataURL(f);
+}
+function clearImg() { imgData = null; $('prevWrap').style.display = 'none'; $('file').value = ''; }
+$('drop').onclick = () => $('file').click();
+$('file').onchange = e => e.target.files[0] && loadImg(e.target.files[0]);
+$('rmImg').onclick = () => { clearImg(); updateHint(); };
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
+$('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); if (f) loadImg(f); };
+document.addEventListener('paste', e => { if (!$('solver').classList.contains('active')) return; const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (f) loadImg(f); });
+
+/* 模型與 API Key */
+const getKey = () => lsGet(LS.KEY);
+const isSample = () => sampleId && $('q').value.trim() === SAMPLES[sampleId].question.trim() && !imgData;
+const modelId = () => $('model').value === 'custom' ? ($('customModel').value.trim() || 'gemini-2.5-flash') : $('model').value;
+function updateHint() {
+  const msgs = [], m = MODELS.find(x => x.id === $('model').value);
+  if (curType === 'Quant' && m?.tier !== 'top') msgs.push('數學題建議改用 Pro 模型，準確度較高。');
+  if (imgData && !$('q').value.trim()) msgs.push('只有截圖時無法做字庫掃描；若想要考點比對，請一併貼上題目文字。');
+  if (!getKey() && !isSample()) msgs.push('尚未設定 API Key：可先點上方範例題體驗示範模式。');
+  $('hint').textContent = msgs.join(' ');
+  $('goLbl').textContent = !getKey() && isSample() ? '開始解析（示範模式）' : '開始解析';
+  $('keyBtn').classList.toggle('ok', !!getKey()); $('keyLbl').textContent = getKey() ? 'API Key 已設定' : 'API Key';
+}
+function keyModal() {
+  openModal(`<h3>Gemini API Key<button class="x" data-close aria-label="關閉">&times;</button></h3>
+    <p class="sub">Key 只存在你的瀏覽器 localStorage，並直接送往 Google，不經過任何第三方伺服器。請勿在公用電腦使用。
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">免費申請 Key <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
+    <input type="password" id="keyIn" placeholder="貼上你的 API Key" value="${esc(getKey())}" style="margin-top:.8rem">
+    <div class="mrow">${getKey() ? '<button class="btn ghost" id="keyDel">清除 Key</button>' : ''}<button class="btn line" data-close>取消</button><button class="btn" id="keySave">儲存</button></div>`);
+  $('keySave').onclick = () => { const k = $('keyIn').value.trim(); if (!k) return toast('請貼上 Key'); lsSet(LS.KEY, k); closeModal(); updateHint(); toast('API Key 已儲存'); };
+  $('keyDel') && ($('keyDel').onclick = () => { try { localStorage.removeItem(LS.KEY); } catch {} closeModal(); updateHint(); toast('已清除 Key'); });
+}
+$('keyBtn').onclick = keyModal;
+(function initModels() {
+  $('model').innerHTML = MODELS.map(m => `<option value="${m.id}">${esc(m.label)}</option>`).join('');
+  const saved = lsGet(LS.MODEL); if (MODELS.some(m => m.id === saved)) $('model').value = saved;
+  $('customModel').value = lsGet(LS.CUSTOM);
+  const sync = () => { $('customModel').style.display = $('model').value === 'custom' ? '' : 'none'; lsSet(LS.MODEL, $('model').value); updateHint(); };
+  $('model').onchange = sync; $('customModel').oninput = () => lsSet(LS.CUSTOM, $('customModel').value.trim()); sync();
+})();
+
+/* Gemini 呼叫（Schema 轉成 Gemini 格式） */
+const toGemini = s => Array.isArray(s) ? s.map(toGemini) : (s && typeof s === 'object')
+  ? Object.fromEntries(Object.entries(s).map(([k, v]) => [k, k === 'type' ? String(v).toUpperCase() : toGemini(v)])) : s;
+function normalize(a) {
+  const s = v => Array.isArray(v) ? v.map(s).join(', ') : v == null ? '' : typeof v === 'string' ? v : JSON.stringify(v);
+  const arr = v => Array.isArray(v) ? v : [];
+  return { scratch_work: s(a.scratch_work), translation: s(a.translation), answer: s(a.answer), diagnosis: s(a.diagnosis), warnings: s(a.warnings),
+    parts: arr(a.parts).map(p => ({ label: s(p?.label), answer: s(p?.answer), clue: s(p?.clue), structure: s(p?.structure), reasoning: s(p?.reasoning) })),
+    vocab: arr(a.vocab).filter(v => v?.word).map(v => ({ word: s(v.word), pos: s(v.pos), meaning_zh: s(v.meaning_zh), synonyms: arr(v.synonyms).map(s) })) };
+}
+async function callGemini(text, qType) {
+  const key = getKey(); if (!key) { keyModal(); throw new Error('請先設定 Gemini API Key（右上角鑰匙），或改用範例題體驗示範模式。'); }
+  const body = {
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{ role: 'user', parts: [...(imgData ? [{ inlineData: { mimeType: 'image/jpeg', data: imgData } }] : []), { text }] }],
+    generationConfig: { maxOutputTokens: qType === 'Quant' ? 32000 : 16000, responseMimeType: 'application/json', responseSchema: toGemini(SCHEMA) }
+  };
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId())}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const msg = data.error?.message || `API 錯誤 (${r.status})`;
+    if (r.status === 404) throw new Error(`找不到模型「${modelId()}」，請在下拉選單改選其他模型或輸入正確的模型 ID。（${msg}）`);
+    if (r.status === 429) throw new Error('已達免費額度上限，請稍後再試或改用其他模型。');
+    if (r.status === 400 && /key/i.test(msg)) throw new Error('API Key 無效，請重新設定。');
+    throw new Error(msg);
+  }
+  if (data.promptFeedback?.blockReason) throw new Error('題目被安全過濾擋下：' + data.promptFeedback.blockReason);
+  const c = data.candidates?.[0];
+  if (c?.finishReason === 'MAX_TOKENS') throw new Error('回答被截斷（題目太長），請縮短後重試');
+  let out = (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
+  try { out = JSON.parse(out); } catch { throw new Error('模型回傳格式錯誤，請重試或換一個模型'); }
+  out = normalize(out);
+  if (!out.answer) throw new Error('模型沒有給出答案，請重試或換更強的模型');
+  return out;
 }
 
 $('go').onclick = async () => {
-  const qType = $('qType').value, q = $('q').value.trim(), opts = $('opts').value.trim(), mine = $('mine').value.trim();
-  if (!q && !imgData) return alert('請先輸入題目或上傳截圖');
-  const refs = masonRefs(q + ' ' + opts);
-  const refText = refs.length ? `\n\nMason 字庫參考資料（共 ${refs.length} 字，僅供單字補充參考）：\n` + refs.map(w => `${w.word} | ${w.def} | 字根：${w.root || '—'} | 同義：${w.synonyms.slice(0, 8).join(', ') || '—'}`).join('\n') : '';
-  const text = `題型：${qType}\n題目：${q || '(見截圖)'}\n選項：${opts || '無／見截圖'}\n我的答案：${mine || '未提供'}${refText}`;
+  const q = $('q').value.trim(), opts = $('opts').value.trim(), mine = $('mine').value.trim();
+  if (!q && !imgData) { toast('請先輸入題目、上傳截圖，或載入範例題'); $('q').focus(); return; }
+  const demo = !getKey() && isSample();
+  const refs = scanText(q + ' ' + opts).words.slice(0, 60);
+  const refText = refs.length ? `\n\nMason 字庫參考資料（共 ${refs.length} 字）：\n` + refs.map(w => `${w.word} | ${w.zh} | 字根：${w.root || '—'} | 同義：${w.syn.slice(0, 6).join(', ') || '—'}`).join('\n') : '';
+  const text = `題型：${curType}\n題目：${q || '(見截圖)'}\n選項：${opts || '無／見截圖'}\n我的答案：${mine || '未提供'}${refText}`;
   $('go').disabled = true;
-  $('result').innerHTML = `<div class="dots"><i></i><i></i><i></i></div><p class="empty" style="padding-top:1rem">${qType === 'Quant' ? '正在推導並驗算，約需 30–60 秒…' : '解析中…'}</p>`;
+  $('result').innerHTML = `<div class="loading"><div class="bars"><i></i><i></i><i></i><i></i></div>${demo ? '載入示範解析…' : curType === 'Quant' ? 'AI 正在推導並驗算，約需 30–60 秒…' : 'AI 解析中，約需 10–30 秒…'}</div>`;
   try {
-    lastAi = await callAI(curModel(), qType, text);
-    lastMeta = { type: qType, question: q || '(截圖題目)', mine };
-    showResult(lastAi);
+    if (demo) { await new Promise(r => setTimeout(r, 700)); lastAi = normalize(SAMPLES[sampleId].demo); lastAi.demo = true; }
+    else lastAi = await callGemini(text, curType);
+    lastAi.qType = curType;
+    lastMeta = { type: curType, question: q || '(截圖題目)', options: opts, mine };
+    lastSavedId = null; showResult(lastAi);
+    if (window.innerWidth < 920) $('result').scrollIntoView({ behavior: 'smooth' });
   } catch (e) {
-    $('result').innerHTML = `<div class="err">${esc(e.message)}</div>`;
+    $('result').innerHTML = `<div class="err"><b>解析失敗</b><br>${esc(e.message)}</div><p class="sub" style="margin-top:1rem">提示：左側「即時考點掃描」不需 API 仍可使用；也可以點範例題體驗示範模式。</p>`;
   } finally { $('go').disabled = false; }
 };
 
-/* ===== Render analysis ===== */
-function vocabRow(v) {
-  const m = findMason(v.word);
-  const syn = [...new Set([...(m?.synonyms || []), ...(v.synonyms || [])])];
-  const meaning = v.meaning_zh || m?.def || '';
-  const payload = encodeURIComponent(JSON.stringify({ word: v.word, def: meaning, synonyms: syn, pos: v.pos || '', root: m?.root || '' })).replace(/'/g, '%27');
-  const has = myVocab.some(x => x.word.toLowerCase() === String(v.word).toLowerCase());
-  return `<tr><td><b class="vw">${esc(v.word)}</b><span class="tag ${m ? 'in' : ''}">${m ? 'Mason 字庫' : 'AI 補充'}</span>${m?.root ? `<div class="vsub">字根：${esc(m.root)}</div>` : ''}</td>
-    <td>${esc(v.pos || '')}</td><td>${esc(meaning)}</td><td>${esc(syn.join(', '))}</td>
-    <td>${has ? '<span class="vsub">已加入</span>' : `<button class="btn sm line" onclick="addVocab('${payload}',this)">加入單字書</button>`}</td></tr>`;
-}
-function renderSolve(a) {
-  const L = a.qType === 'Quant' ? ['考點', '解法', '計算與驗算'] : ['線索詞／轉折詞', '句構分析', '解析'];
-  const parts = a.parts || [];
-  const old = !parts.length && (a.steps?.length || a.explanation) ? `<p style="margin-top:1rem">${(a.steps?.length ? a.steps : [a.explanation]).map(rich).join('<br>')}</p>` : '';
+function renderSolve(a, qType) {
+  const L = (qType || a.qType) === 'Quant' ? ['考點', '解法', '計算與驗算'] : ['線索詞／轉折', '句構分析', '解析'];
   const row = (t, x) => x ? `<dt>${t}</dt><dd>${rich(x)}</dd>` : '';
   return `${a.warnings ? `<div class="warn">${rich(a.warnings)}</div>` : ''}
-  <div class="ans"><span>答案</span><div class="av">${esc(a.answer)}</div></div>
-  ${parts.map(p => `<article class="part"><div class="ph"><b>${esc(p.label)}</b>${p.answer ? `<span class="pa">${esc(p.answer)}</span>` : ''}</div>
-    <dl>${row(L[0], p.clue)}${row(L[1], p.structure)}${row(L[2], p.reasoning)}</dl></article>`).join('')}${old}
-  ${a.diagnosis ? `<div class="diag"><b>你的盲點</b><p>${rich(a.diagnosis)}</p></div>` : ''}
-  ${a.scratch_work ? `<details class="fold"><summary>AI 完整推導過程</summary><div class="foldb">${rich(a.scratch_work)}</div></details>` : ''}`;
+    <div class="ans"><span><i class="fa-solid fa-circle-check"></i> 正確答案</span><div class="av">${esc(a.answer)}</div></div>
+    ${(a.parts || []).map(p => `<article class="part"><div class="ph"><b>${esc(p.label)}</b>${p.answer ? `<span class="pa">${esc(p.answer)}</span>` : ''}</div><dl>${row(L[0], p.clue)}${row(L[1], p.structure)}${row(L[2], p.reasoning)}</dl></article>`).join('')}
+    ${a.diagnosis ? `<div class="diag"><b><i class="fa-solid fa-user-doctor"></i> 你的盲點</b><p>${rich(a.diagnosis)}</p></div>` : ''}
+    ${a.scratch_work ? `<details class="fold"><summary>AI 完整推導過程</summary><div class="foldb">${rich(a.scratch_work)}</div></details>` : ''}`;
 }
-function renderExtra(a) {
-  const rows = (a.vocab || []).map(vocabRow).join('');
-  return `<section class="xs"><h3>整題中文翻譯</h3><p class="tr">${rich(a.translation)}</p></section>
-  <section class="xs"><h3>單字與片語整理</h3>${rows ? `<div class="tw"><table class="vt"><thead><tr><th>單字／片語</th><th>詞性</th><th>中文意思</th><th>同義字</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="vsub">這題沒有需要整理的單字。</p>'}</section>`;
+function masonCard(m) {
+  return `<div class="mcard"><div class="top"><span><button class="mw" data-act="word" data-w="${esc(m.word)}">${esc(m.word)}</button><span class="ph-txt">${esc(m.phonetic)} ${esc(m.pos)}</span></span>${addBtn(m.word)}</div>
+    <div><b>${esc(m.zh)}</b>${m.en ? ` <span class="sub">${esc(m.en)}</span>` : ''}</div>
+    ${m.root ? `<div style="color:var(--purple);font-size:.88rem"><i class="fa-solid fa-seedling"></i> ${esc(m.root)}${m.rootHint ? ` <span class="sub">（提示：${esc(m.rootHint)}）</span>` : ''}</div>` : ''}
+    ${m.syn.length ? `<div style="font-size:.88rem">同義：${esc(m.syn.join(', '))}</div>` : ''}</div>`;
 }
+const addBtn = (word, extra = '') => inVocab(word)
+  ? `<button class="btn sm line" disabled><i class="fa-solid fa-check"></i>已收藏</button>`
+  : `<button class="btn sm yellow" data-act="addword" data-w="${esc(word)}" ${extra}><i class="fa-regular fa-star"></i>收藏</button>`;
 function showResult(a) {
-  $('result').innerHTML = `<div class="ztabs"><button class="zt active" data-z="zSolve">解題區</button><button class="zt" data-z="zExtra">補充區<span class="cnt">${(a.vocab || []).length}</span></button>
-    <button class="btn line sm" onclick="addMistake(this)">加入錯題本</button></div>
-    <div id="zSolve" class="zone active">${renderSolve(a)}</div><div id="zExtra" class="zone">${renderExtra(a)}</div>`;
+  const scan = scanText(lastMeta.question + ' ' + lastMeta.options);
+  const ow = optionWords(lastMeta.options), pairs = synPairs(ow), rel = relatedGroups([...scan.words.map(w => w.word), ...ow]);
+  const vrows = (a.vocab || []).map((v, i) => { const m = findMason(v.word); const syn = uniq([...(v.synonyms || []), ...(m?.syn || [])]).slice(0, 6);
+    return `<tr><td><button class="mw" data-act="word" data-w="${esc(v.word)}">${esc(v.word)}</button><span class="src ${m ? 'Mason' : 'AI'}">${m ? 'Mason' : 'AI'}</span>${m?.root ? `<div class="sub">字根：${esc(m.root)}</div>` : ''}</td>
+      <td>${esc(v.pos)}</td><td>${esc(v.meaning_zh || m?.zh)}</td><td>${esc(syn.join(', '))}</td><td>${addBtn(v.word, `data-ai="${i}"`)}</td></tr>`; }).join('');
+  $('result').innerHTML = `${a.demo ? '<div class="demo"><i class="fa-solid fa-flask"></i> <b>示範模式</b>：這是預先寫好的範例解析。設定 API Key 後即可解析任何題目。</div>' : ''}
+    <div class="ztabs">
+      <button class="zt active" data-z="zSolve">解題區</button>
+      <button class="zt" data-z="zTrans">翻譯與單字<span class="n">${(a.vocab || []).length}</span></button>
+      <button class="zt" data-z="zDb">字庫考點<span class="n">${scan.words.length}</span></button>
+    </div>
+    <div id="zSolve" class="zone active">${renderSolve(a)}</div>
+    <div id="zTrans" class="zone">
+      <section class="xs"><h3>整題中文翻譯</h3><p class="tr">${rich(a.translation)}</p></section>
+      <section class="xs"><h3>AI 單字與片語整理</h3>${vrows ? `<div class="tw"><table class="vt"><thead><tr><th>單字</th><th>詞性</th><th>中文</th><th>同義字</th><th></th></tr></thead><tbody>${vrows}</tbody></table></div>` : '<p class="sub">這題沒有需要整理的單字。</p>'}</section>
+    </div>
+    <div id="zDb" class="zone">
+      <p class="sub" style="margin-bottom:.6rem">以下由系統比對 Mason 2000 字庫與同義詞組自動產生（非 AI 生成），可作為考點延伸學習。</p>
+      ${pairs.length ? `<section class="xs"><h3>選項同義配對</h3>${pairs.map(p => `<div class="pair"><b>${esc(p.a)}</b> ≈ <b>${esc(p.b)}</b> <span class="sub">— ${esc(p.why)}</span></div>`).join('')}</section>` : ''}
+      <section class="xs"><h3>題幹／選項中的 Mason 核心字（${scan.words.length}）</h3>${scan.words.map(masonCard).join('') || '<p class="sub">沒有命中字庫的單字。</p>'}</section>
+      ${rel.length ? `<section class="xs"><h3>延伸同義詞組（六字真言）</h3>${rel.map(groupHtml).join('')}</section>` : ''}
+    </div>
+    <div class="actions">
+      <button class="btn" id="saveMistake"><i class="fa-solid fa-book-bookmark"></i>加入錯題本</button>
+      <button class="btn yellow" id="saveAllWords"><i class="fa-solid fa-star"></i>一鍵收藏本題單字</button>
+    </div>`;
+  $('saveMistake').onclick = () => {
+    if (lastSavedId) return toast('這題已經在錯題本了');
+    const now = Date.now();
+    mistakes.unshift({ id: now, ...lastMeta, answer: a.answer, ai: a, notes: '', status: 'REVIEW', createdAt: now, updatedAt: now });
+    lastSavedId = now; saveMistakes(); renderMistakes();
+    $('saveMistake').innerHTML = '<i class="fa-solid fa-check"></i>已加入錯題本'; $('saveMistake').disabled = true; toast('已加入錯題本，可到「錯題本」寫筆記');
+  };
+  $('saveAllWords').onclick = () => {
+    let n = 0;
+    (a.vocab || []).forEach(v => { if (addVocab(buildVocab(v.word, { pos: v.pos, zh: v.meaning_zh, synonyms: v.synonyms }), true)) n++; });
+    scan.words.forEach(m => { if (addVocab(buildVocab(m.word), true)) n++; });
+    toast(n ? `已收藏 ${n} 個單字` : '這題的單字都已在單字書裡'); refreshAddButtons();
+  };
 }
 $('result').addEventListener('click', e => {
   const b = e.target.closest('.zt'); if (!b) return;
   $('result').querySelectorAll('.zt').forEach(x => x.classList.toggle('active', x === b));
   $('result').querySelectorAll('.zone').forEach(z => z.classList.toggle('active', z.id === b.dataset.z));
 });
-function addMistake(btn) {
-  mistakes.unshift({ id: Date.now(), ...lastMeta, ai: lastAi, notes: '', status: 'REVIEW' });
-  save('GRE_MISTAKES_V2', mistakes); renderMistakes();
-  btn.disabled = true; btn.textContent = '已加入';
-}
-function addVocab(p, btn) {
-  const v = JSON.parse(decodeURIComponent(p));
-  if (!myVocab.some(x => x.word.toLowerCase() === v.word.toLowerCase())) { myVocab.unshift(v); save('GRE_MYVOCAB', myVocab); renderVocab(); }
-  btn.disabled = true; btn.textContent = '已加入';
+
+/* 全域事件代理：點字開詳細、收藏單字 */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'word') wordModal(b.dataset.w);
+  if (b.dataset.act === 'addword') {
+    const i = b.dataset.ai, v = i != null && lastAi?.vocab?.[i];
+    addVocab(v ? buildVocab(v.word, { pos: v.pos, zh: v.meaning_zh, synonyms: v.synonyms }) : buildVocab(b.dataset.w));
+    refreshAddButtons();
+  }
+});
+function refreshAddButtons() {
+  document.querySelectorAll('[data-act=addword]').forEach(b => { if (inVocab(b.dataset.w)) { b.disabled = true; b.classList.remove('yellow'); b.classList.add('line'); b.innerHTML = '<i class="fa-solid fa-check"></i>已收藏'; } });
 }
 
-/* ===== 錯題本 ===== */
-const TYPE_ZH = { TC: '填空', RC: '閱讀', Quant: '數學' };
+/* =========================================================
+   模組 B：錯題本
+   ========================================================= */
+let mistakes = load(LS.M, []).map((m, i) => ({
+  id: m.id || Date.now() + i, type: m.type || 'TC', question: m.question || '', options: m.options || '',
+  answer: m.answer || m.ai?.answer || '', mine: m.mine || '', ai: m.ai || null, notes: m.notes || '',
+  status: m.status === 'MASTERED' ? 'MASTERED' : 'REVIEW', createdAt: m.createdAt || m.id || Date.now(), updatedAt: m.updatedAt || m.id || Date.now()
+}));
+const mf = { type: 'ALL', status: 'ALL', q: '', sort: 'new', practice: false };
+const saveMistakes = () => { save(LS.M, mistakes); $('navM').textContent = mistakes.filter(m => m.status === 'REVIEW').length; };
 function renderMistakes() {
-  $('cntR').textContent = `(${mistakes.filter(m => m.status !== 'MASTERED').length})`;
-  $('cntM').textContent = `(${mistakes.filter(m => m.status === 'MASTERED').length})`;
-  document.querySelectorAll('#filters .chipbtn').forEach(b => b.classList.toggle('active', b.dataset.f === filter));
-  const list = mistakes.filter(m => filter === 'ALL' || (filter === 'MASTERED') === (m.status === 'MASTERED'));
+  const total = mistakes.length, rev = mistakes.filter(m => m.status === 'REVIEW').length, mas = total - rev, rate = total ? Math.round(mas / total * 100) : 0;
+  $('mstats').innerHTML = `<div class="stat"><b>${total}</b><span>錯題總數</span></div>
+    <div class="stat pink"><b>${rev}</b><span>需再複習</span></div>
+    <div class="stat green"><b>${mas}</b><span>已掌握</span></div>
+    <div class="stat"><b>${rate}%</b><span>掌握率</span><div class="bar"><i style="width:${rate}%"></i></div></div>`;
+  const cnt = t => mistakes.filter(m => t === 'ALL' || m.type === t).length;
+  $('mType').innerHTML = ['ALL', 'TC', 'RC', 'Quant'].map(t => `<button data-t="${t}" class="${mf.type === t ? 'on' : ''}">${t === 'ALL' ? '全部題型' : TYPE_ZH[t]}<span class="c">${cnt(t)}</span></button>`).join('');
+  const q = mf.q.toLowerCase();
+  let list = mistakes.filter(m => (mf.type === 'ALL' || m.type === mf.type) && (mf.status === 'ALL' || m.status === mf.status)
+    && (!q || [m.question, m.options, m.answer, m.notes].join(' ').toLowerCase().includes(q)));
+  list.sort((a, b) => mf.sort === 'old' ? a.createdAt - b.createdAt : mf.sort === 'review' ? (a.status === b.status ? b.createdAt - a.createdAt : a.status === 'REVIEW' ? -1 : 1) : b.createdAt - a.createdAt);
   $('mlist').innerHTML = list.length ? list.map(m => `
-    <div class="mc ${esc(m.type)}">
-      <div class="top"><b>${esc(TYPE_ZH[m.type] || m.type)}</b>
-        <span class="seg"><button class="r ${m.status !== 'MASTERED' ? 'on' : ''}" onclick="setSt(${m.id},'REVIEW')">需再複習</button><button class="m ${m.status === 'MASTERED' ? 'on' : ''}" onclick="setSt(${m.id},'MASTERED')">已掌握</button></span></div>
-      <div style="font-weight:700;white-space:pre-wrap">${esc(m.question.slice(0, 300))}${m.question.length > 300 ? '…' : ''}</div>
-      <div style="margin:.4rem 0"><b>答案：</b>${esc(m.ai.answer)}${m.mine ? `　<span style="color:var(--mute)">我的答案：${esc(m.mine)}</span>` : ''}</div>
-      <details><summary>查看解析</summary>${renderSolve(m.ai)}</details>
-      <label>我的筆記</label><input type="text" value="${esc(m.notes)}" onchange="setNote(${m.id},this.value)" placeholder="寫下自己的備註">
-      <div style="text-align:right;margin-top:.6rem"><button class="btn line sm" onclick="delMistake(${m.id})">刪除</button></div>
-    </div>`).join('') : `<p class="empty">${mistakes.length ? '這個分類目前沒有題目。' : '還沒有錯題。解題後按「加入錯題本」就會出現在這裡。'}</p>`;
+    <article class="mc ${m.type} ${m.status}" data-id="${m.id}">
+      <div class="top"><span><span class="ttag ${m.type}">${TYPE_ZH[m.type]}</span> <span class="date">加入於 ${fmtDate(m.createdAt)}${m.updatedAt > m.createdAt + 1000 ? `・更新於 ${fmtDate(m.updatedAt)}` : ''}${m.ai?.demo ? '・示範' : ''}</span></span>
+        <span class="seg status"><button class="r ${m.status === 'REVIEW' ? 'on' : ''}" data-m="status" data-v="REVIEW"><i class="fa-solid fa-rotate"></i> 需再複習</button><button class="m ${m.status === 'MASTERED' ? 'on' : ''}" data-m="status" data-v="MASTERED"><i class="fa-solid fa-check"></i> 已掌握</button></span></div>
+      <div class="qtext">${esc(m.question)}</div>${m.options ? `<div class="qopts">${esc(m.options)}</div>` : ''}
+      <div class="ansline"><span>正確答案：<span class="correct ${mf.practice ? 'hidden-ans' : ''}" data-m="reveal" title="${mf.practice ? '點擊顯示答案' : ''}">${esc(m.answer || '（未填）')}</span></span>${m.mine ? `<span>我的答案：<span class="mine">${esc(m.mine)}</span></span>` : ''}</div>
+      ${m.ai ? `<details><summary>查看 AI 解析</summary><div style="margin-top:.6rem">${renderSolve(m.ai, m.type)}</div></details>` : ''}
+      <label>我的筆記 <span class="saved" data-saved>✓ 已自動儲存</span></label>
+      <textarea class="note" data-m="note" placeholder="例如：這次錯在沒注意到內隱否定字 hardly…">${esc(m.notes)}</textarea>
+      <div class="mfoot"><button class="btn line sm" data-m="edit"><i class="fa-solid fa-pen"></i>編輯</button><button class="btn ghost sm" data-m="del"><i class="fa-solid fa-trash"></i>刪除</button></div>
+    </article>`).join('')
+    : `<div class="empty card"><i class="fa-solid fa-inbox"></i>${total ? '這個分類目前沒有題目。' : '還沒有錯題。<br>在「即時解題」解析後按「加入錯題本」，或點右上角「手動新增錯題」。'}<br>${total ? '' : '<button class="btn" style="margin-top:1rem" onclick="goTab(\'solver\')">去解題</button>'}</div>`;
 }
-const setSt = (id, s) => { mistakes.find(x => x.id === id).status = s; save('GRE_MISTAKES_V2', mistakes); renderMistakes(); };
-const setNote = (id, v) => { mistakes.find(x => x.id === id).notes = v; save('GRE_MISTAKES_V2', mistakes); };
-const delMistake = id => { if (confirm('確定刪除這題？')) { mistakes = mistakes.filter(x => x.id !== id); save('GRE_MISTAKES_V2', mistakes); renderMistakes(); } };
-$('filters').onclick = e => { const b = e.target.closest('.chipbtn'); if (!b) return; filter = filter === b.dataset.f ? 'ALL' : b.dataset.f; renderMistakes(); };
+$('mType').onclick = e => { const b = e.target.closest('button'); if (b) { mf.type = b.dataset.t; renderMistakes(); } };
+$('mStatus').onclick = e => { const b = e.target.closest('button'); if (!b) return; mf.status = b.dataset.s; $('mStatus').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderMistakes(); };
+$('mSearch').oninput = debounce(e => { mf.q = e.target.value.trim(); renderMistakes(); }, 200);
+$('mSort').onchange = e => { mf.sort = e.target.value; renderMistakes(); };
+$('mPractice').onchange = e => { mf.practice = e.target.checked; renderMistakes(); };
+const findM = el => mistakes.find(m => m.id === Number(el.closest('[data-id]')?.dataset.id));
+$('mlist').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return; const m = findM(b); if (!m) return;
+  const act = b.dataset.m;
+  if (act === 'status') { m.status = b.dataset.v; m.updatedAt = Date.now(); saveMistakes(); renderMistakes(); toast(m.status === 'MASTERED' ? '太棒了，標記為已掌握！' : '已標記為需再複習'); }
+  if (act === 'reveal') b.classList.remove('hidden-ans');
+  if (act === 'del' && confirm('確定刪除這題？刪除後無法復原。')) { mistakes = mistakes.filter(x => x !== m); saveMistakes(); renderMistakes(); toast('已刪除'); }
+  if (act === 'edit') mistakeForm(m);
+});
+const saveNote = debounce((m, el) => { m.updatedAt = Date.now(); saveMistakes(); const s = el.closest('article').querySelector('[data-saved]'); s.classList.add('show'); setTimeout(() => s.classList.remove('show'), 1500); }, 500);
+$('mlist').addEventListener('input', e => { if (e.target.dataset.m !== 'note') return; const m = findM(e.target); m.notes = e.target.value; saveNote(m, e.target); });
+
+function mistakeForm(m) {
+  const isNew = !m; m = m || { type: curType, question: '', options: '', answer: '', mine: '', notes: '' };
+  openModal(`<h3>${isNew ? '手動新增錯題' : '編輯錯題'}<button class="x" data-close aria-label="關閉">&times;</button></h3>
+    <label for="fType" style="margin-top:0">題型</label><select id="fType">${Object.entries(TYPE_ZH).map(([k, v]) => `<option value="${k}" ${m.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <label for="fQ">題目</label><textarea id="fQ">${esc(m.question)}</textarea>
+    <label for="fO">選項</label><textarea id="fO" style="min-height:60px">${esc(m.options)}</textarea>
+    <div class="row"><div class="grow"><label for="fA">正確答案</label><input type="text" id="fA" value="${esc(m.answer)}"></div><div class="grow"><label for="fM">我的答案</label><input type="text" id="fM" value="${esc(m.mine)}"></div></div>
+    ${isNew ? '<label for="fN">筆記</label><textarea id="fN" style="min-height:60px"></textarea>' : ''}
+    <div class="mrow"><button class="btn line" data-close>取消</button><button class="btn" id="fSave"><i class="fa-solid fa-floppy-disk"></i>儲存</button></div>`);
+  $('fSave').onclick = () => {
+    const q = $('fQ').value.trim(); if (!q) return toast('請輸入題目');
+    const now = Date.now(), data = { type: $('fType').value, question: q, options: $('fO').value.trim(), answer: $('fA').value.trim(), mine: $('fM').value.trim(), updatedAt: now };
+    if (isNew) mistakes.unshift({ id: now, ...data, notes: $('fN').value, ai: null, status: 'REVIEW', createdAt: now }); else Object.assign(m, data);
+    saveMistakes(); renderMistakes(); closeModal(); toast(isNew ? '已新增錯題' : '已更新');
+  };
+}
+$('addManual').onclick = () => mistakeForm(null);
 $('exp').onclick = () => {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ mistakes, myVocab }, null, 2)], { type: 'application/json' }));
-  a.download = 'GRE_backup.json'; a.click();
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'GRE Smart Prep Hub', exportedAt: new Date().toISOString(), mistakes, myVocab }, null, 2)], { type: 'application/json' }));
+  a.download = `GRE_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click(); toast('已下載備份檔');
+};
+$('impBtn').onclick = () => $('impFile').click();
+$('impFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text()); let nm = 0, nv = 0;
+    (d.mistakes || []).forEach(m => { if (m?.question && !mistakes.some(x => x.id === m.id)) { mistakes.push({ ...m, id: m.id || Date.now() + Math.random(), createdAt: m.createdAt || m.id || Date.now(), updatedAt: m.updatedAt || Date.now(), answer: m.answer || m.ai?.answer || '' }); nm++; } });
+    (d.myVocab || []).forEach(v => { if (v?.word && addVocab(migrateVocab(v), true)) nv++; });
+    saveMistakes(); renderMistakes(); renderVocab(); toast(`匯入完成：錯題 ${nm} 題、單字 ${nv} 個`);
+  } catch { toast('檔案格式錯誤，請選擇本站匯出的備份 JSON'); }
+  e.target.value = '';
 };
 
-/* ===== Personal vocabulary book ===== */
-let covered = false;
+/* =========================================================
+   模組 C：單字書（列表 + 翻牌記憶 + Mason 查字）
+   ========================================================= */
+const migrateVocab = v => ({ word: v.word, phonetic: v.phonetic || '', pos: v.pos || '', zh: v.zh || v.def || '', en: v.en || '', root: v.root || '', rootHint: v.rootHint || '', example: v.example || '',
+  synonyms: v.synonyms || [], source: v.source || 'AI', level: v.level ?? 0, reviews: v.reviews || 0, addedAt: v.addedAt || Date.now() });
+let myVocab = load(LS.V, []).filter(v => v?.word).map(migrateVocab);
+const inVocab = w => myVocab.some(x => x.word.toLowerCase() === String(w).toLowerCase());
+function buildVocab(word, extra = {}) {
+  const m = findMason(word), gs = groupsOf(word);
+  const w = m?.word || word;
+  const syn = uniq([...(m?.syn || []), ...(extra.synonyms || []), ...gs.flatMap(g => g.words)]).filter(s => s.toLowerCase() !== w.toLowerCase()).slice(0, 10);
+  return { word: w, phonetic: m?.phonetic || '', pos: extra.pos || m?.pos || '', zh: m?.zh || extra.zh || '', en: m?.en || '', root: m?.root || '', rootHint: m?.rootHint || '',
+    example: m?.example || '', synonyms: syn, source: m ? 'Mason' : (extra.source || 'AI'), level: 0, reviews: 0, addedAt: Date.now() };
+}
+function addVocab(v, silent) {
+  if (inVocab(v.word)) { if (!silent) toast(`「${v.word}」已在單字書`); return false; }
+  myVocab.unshift(v); saveVocab(); renderVocab(); if (!silent) toast(`已收藏「${v.word}」`); return true;
+}
+const saveVocab = () => { save(LS.V, myVocab.map(({ _rated, ...x }) => x)); $('navV').textContent = myVocab.length; };
+const vf = { q: '', sort: 'new', level: 'ALL', cover: true, mode: 'list' };
+function vocabFiltered() {
+  const q = vf.q.toLowerCase();
+  const list = myVocab.filter(v => (vf.level === 'ALL' || String(v.level) === vf.level) && (!q || [v.word, v.zh, v.root, v.en].join(' ').toLowerCase().includes(q)));
+  const by = { new: (a, b) => b.addedAt - a.addedAt, old: (a, b) => a.addedAt - b.addedAt, low: (a, b) => a.level - b.level || b.addedAt - a.addedAt, high: (a, b) => b.level - a.level || b.addedAt - a.addedAt, az: (a, b) => a.word.localeCompare(b.word) };
+  return list.sort(by[vf.sort]);
+}
 function renderVocab() {
-  const qs = $('vs').value.toLowerCase().trim();
-  const list = myVocab.map((v, i) => ({ ...v, i })).filter(v => !qs || v.word.toLowerCase().includes(qs) || (v.def || '').includes(qs) || (v.root || '').toLowerCase().includes(qs));
-  $('vgrid').style.display = list.length ? '' : 'none';
-  $('vgrid').innerHTML = list.map(v => `<div class="flip ${covered ? 'on' : ''}" onclick="this.classList.toggle('on')"><div class="fi">
-    <div class="fr"><div class="w">${esc(v.word)}</div><div style="color:var(--mute);font-size:.9rem">${esc(v.pos || '')}</div></div>
-    <div class="bk"><div class="d">${esc(v.def)}</div>${v.root ? `<div>字根：${esc(v.root)}</div>` : ''}<div>同義字：${esc((v.synonyms || []).join(', ') || '—')}</div>
-      <button class="rm" onclick="event.stopPropagation();delVocab(${v.i})">移除</button></div></div></div>`).join('');
-  let e = $('vempty');
-  if (!e) { e = document.createElement('p'); e.id = 'vempty'; e.className = 'empty'; $('vgrid').after(e); }
-  e.textContent = list.length ? '' : (myVocab.length ? '找不到符合的單字。' : '還沒有單字。解題後在「補充區」按「加入單字書」，就會收進這裡。');
+  const c = [0, 1, 2, 3].map(l => myVocab.filter(v => v.level === l).length);
+  $('vstats').innerHTML = `<div class="stat"><b>${myVocab.length}</b><span>收藏單字</span></div>` + c.map((n, l) => `<div class="stat"><b>${n}</b><span><span class="lvtag lv${l}">${LEVEL_ZH[l]}</span></span></div>`).join('');
+  const list = vocabFiltered();
+  $('vgrid').innerHTML = list.length ? list.map(v => `
+    <article class="vc" data-w="${esc(v.word)}">
+      <div class="row" style="justify-content:space-between"><span class="w">${esc(v.word)}</span><span class="src ${esc(v.source)}">${esc(v.source)}</span></div>
+      <div class="meta">${esc(v.phonetic)} ${esc(v.pos)}</div>
+      <div class="zh ${vf.cover ? 'cover' : ''}" data-v="reveal" title="${vf.cover ? '點擊顯示中文' : ''}">${esc(v.zh || '（無中文釋義）')}</div>
+      ${v.en ? `<div class="en">${esc(v.en)}</div>` : ''}
+      ${v.root ? `<div class="rt"><i class="fa-solid fa-seedling"></i> ${esc(v.root)}</div>` : ''}
+      ${v.example ? `<div class="ex">${esc(v.example)}</div>` : ''}
+      ${v.synonyms?.length ? `<div class="sy"><b>同義：</b>${esc(v.synonyms.join(', '))}</div>` : ''}
+      <div class="foot"><span class="lv" title="熟練度">${[1, 2, 3].map(l => `<button class="${v.level >= l ? 'on' : ''}" data-v="lv" data-l="${l}" aria-label="熟練度 ${LEVEL_ZH[l]}"><i class="fa-solid fa-star"></i></button>`).join('')} <span class="lvtag lv${v.level}">${LEVEL_ZH[v.level]}</span></span>
+        <span class="sub">${fmtDate(v.addedAt)}</span><button class="btn ghost sm" data-v="del" aria-label="移除"><i class="fa-solid fa-trash"></i></button></div>
+    </article>`).join('')
+    : `<div class="empty card" style="grid-column:1/-1"><i class="fa-solid fa-layer-group"></i>${myVocab.length ? '找不到符合的單字。' : '還沒有單字。<br>解題後按「收藏」，或用上方 Mason 字庫查字加入。'}</div>`;
+  if (vf.mode === 'study') renderStudy();
 }
-const delVocab = i => { myVocab.splice(i, 1); save('GRE_MYVOCAB', myVocab); renderVocab(); };
-$('vs').oninput = renderVocab;
-$('cover').onclick = () => { covered = !covered; renderVocab(); };
+$('vs').oninput = debounce(e => { vf.q = e.target.value.trim(); renderVocab(); }, 200);
+$('vSort').onchange = e => { vf.sort = e.target.value; renderVocab(); };
+$('vLevel').onchange = e => { vf.level = e.target.value; renderVocab(); };
+$('vCover').onchange = e => { vf.cover = e.target.checked; renderVocab(); };
+$('vgrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  const v = myVocab.find(x => x.word === b.closest('[data-w]').dataset.w); if (!v) return;
+  if (b.dataset.v === 'reveal') b.classList.toggle('cover');
+  if (b.dataset.v === 'lv') { const l = Number(b.dataset.l); v.level = v.level === l ? l - 1 : l; saveVocab(); renderVocab(); }
+  if (b.dataset.v === 'del' && confirm(`從單字書移除「${v.word}」？`)) { myVocab = myVocab.filter(x => x !== v); saveVocab(); renderVocab(); refreshAddButtons(); toast('已移除'); }
+});
 
-/* ===== Mason reference deck (fed to the AI as reference; never shown as cards) ===== */
-let phrases = [];
-function normDb(raw) {
-  const list = Array.isArray(raw) ? raw : Array.isArray(raw?.words) ? raw.words
-    : raw && typeof raw === 'object' ? Object.entries(raw).map(([k, v]) => typeof v === 'object' ? { word: k, ...v } : { word: k, def: String(v) }) : [];
-  const pick = (w, re) => { for (const k of Object.keys(w)) if (re.test(k) && w[k] != null && w[k] !== '') return w[k]; return ''; };
-  const cjk = w => { for (const v of Object.values(w)) if (typeof v === 'string' && /[\u4e00-\u9fff]/.test(v)) return v; return ''; };
-  return list.filter(w => w && typeof w === 'object').map(w => {
-    const syn = w.synonyms ?? pick(w, /syn|同義/i);
-    return {
-      word: String(w.word ?? pick(w, /^(word|vocab|term|headword|單字|英文)/i)).trim(),
-      phonetic: String(pick(w, /pron|phon|ipa|音標/i)),
-      def: String(pick(w, /^(def|mean|zh|chi|中文|釋義)/i) || cjk(w)),
-      root: String(pick(w, /root|etym|字根|字源/i)),
-      synonyms: Array.isArray(syn) ? syn.map(String) : typeof syn === 'string' ? syn.split(/[,;、，；]\s*/).filter(Boolean) : []
-    };
-  }).filter(w => w.word);
-}
-function setDb(db, note = '') {
-  mason = db; dbMap = new Map(mason.map(w => [w.word.toLowerCase(), w])); phrases = mason.filter(w => /\s/.test(w.word));
-  $('dbstatus').className = 'dbs ok';
-  $('dbstatus').innerHTML = `<span class="dot"></span>Mason 字庫已載入（${db.length} 字），AI 補充單字時會參考它。${note}`;
-}
-async function loadDb() {
-  const tried = [];
-  for (const u of DB_CANDIDATES) {
-    try {
-      const r = await fetch(u, { cache: 'no-cache' });
-      if (!r.ok) { tried.push(`${u}：HTTP ${r.status}`); continue; }
-      const db = normDb(await r.json());
-      if (!db.length) { tried.push(`${u}：讀到了，但找不到含 "word" 欄位的資料`); continue; }
-      return { db, tried };
-    } catch (e) { tried.push(`${u}：${e.message || '被瀏覽器擋下'}`); }
-  }
-  return { db: null, tried };
-}
-function showDbWarn(tried) {
-  $('dbstatus').className = 'dbs';
-  $('dbstatus').innerHTML = `<span class="dot"></span>Mason 字庫未載入。AI 仍可正常解題，只是單字補充不會參考字庫。
-    <div style="margin-top:.4rem"><button class="btn line sm" onclick="$('dbfile').click()">手動載入 JSON</button><input type="file" id="dbfile" accept=".json,application/json" hidden onchange="importDb(this.files[0])"></div>
-    <details><summary>為什麼？</summary>檔案需放在 repo 的 <code>assets/GRE_Mason_Full_Database_2.json</code>（GitHub 區分大小寫）。${location.protocol === 'file:' ? '你目前是直接從硬碟開啟，瀏覽器會擋下讀檔；請改用 GitHub Pages 或 localhost。' : ''}
-    ${tried.map(t => `<div>${esc(t)}</div>`).join('')}</details>`;
-}
-async function importDb(f) {
-  if (!f) return;
-  try {
-    const raw = JSON.parse(await f.text()), db = normDb(raw);
-    if (!db.length) throw new Error('找不到含 "word" 欄位的資料');
-    setDb(db, '（手動載入）');
-    try { localStorage.setItem('GRE_MASON_IMPORT', JSON.stringify(raw)); } catch { /* too big to cache */ }
-  } catch (e) { alert('無法讀取這個檔案：' + e.message); }
-}
+/* Mason 查字 */
+$('dictQ').oninput = debounce(() => {
+  const q = $('dictQ').value.trim().toLowerCase();
+  if (!q) { $('dres').innerHTML = ''; return; }
+  if (!mason.length) { $('dres').innerHTML = '<p class="sub">字庫尚未載入。</p>'; return; }
+  const score = m => m.word.toLowerCase() === q ? 0 : m.word.toLowerCase().startsWith(q) ? 1 : m.root.toLowerCase().split(/[,\s:]+/).includes(q) ? 2 : m.word.toLowerCase().includes(q) ? 3 : (m.zh.includes(q) || m.root.toLowerCase().includes(q)) ? 4 : 9;
+  const res = mason.map(m => [score(m), m]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 12).map(x => x[1]);
+  $('dres').innerHTML = res.length ? res.map(m => `<div class="r"><button class="w" data-act="word" data-w="${esc(m.word)}">${esc(m.word)}</button><span class="z">${esc(m.zh)}${m.root ? `｜${esc(m.root)}` : ''}</span>${addBtn(m.word)}</div>`).join('') : '<p class="sub">字庫中找不到相符的字。</p>';
+}, 200);
 
-/* ===== Init ===== */
+/* 翻牌記憶模式 */
+let deck = [], di = 0, dflip = false;
+$('vMode').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; vf.mode = b.dataset.m;
+  $('vMode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  $('vListWrap').style.display = $('dictCard').style.display = vf.mode === 'list' ? '' : 'none'; $('vStudyWrap').style.display = vf.mode === 'study' ? '' : 'none';
+  if (vf.mode === 'study') { deck = vocabFiltered(); di = 0; dflip = false; renderStudy(); }
+};
+function renderStudy() {
+  if (!deck.length) { $('vStudyWrap').innerHTML = `<div class="empty card"><i class="fa-solid fa-clone"></i>沒有可以練習的單字。先收藏幾個單字吧！</div>`; return; }
+  const v = deck[di], done = deck.filter(x => x._rated).length;
+  $('vStudyWrap').innerHTML = `<div class="study">
+    <div class="toolbar" style="justify-content:space-between"><span class="sub">共 ${deck.length} 張（依目前的搜尋／排序／熟練度篩選）</span>
+      <span class="row"><button class="btn line sm" id="sShuffle"><i class="fa-solid fa-shuffle"></i>洗牌</button><button class="btn line sm" id="sWeak"><i class="fa-solid fa-filter"></i>只練不熟</button></span></div>
+    <div class="prog"><span>第 ${di + 1} / ${deck.length} 張</span><span>本輪已評分 ${done}</span></div>
+    <div class="bar" style="margin-bottom:1rem"><i style="width:${(di + 1) / deck.length * 100}%;background:var(--blue)"></i></div>
+    <div class="fc ${dflip ? 'flip' : ''}" id="fc" role="button" tabindex="0" aria-label="點擊翻面"><div class="in">
+      <div class="face front"><span class="lvtag lv${v.level}" style="position:absolute;top:12px;right:12px">${LEVEL_ZH[v.level]}</span><div class="w">${esc(v.word)}</div><div class="sub">${esc(v.phonetic)} ${esc(v.pos)}</div><div class="sub" style="margin-top:1rem">點擊或按空白鍵翻面</div></div>
+      <div class="face back"><div class="zh">${esc(v.zh || '（無中文釋義）')}</div>${v.en ? `<div>${esc(v.en)}</div>` : ''}
+        ${v.root ? `<div style="color:var(--purple)"><i class="fa-solid fa-seedling"></i> ${esc(v.root)}${v.rootHint ? `<br><span class="sub">提示：${esc(v.rootHint)}</span>` : ''}</div>` : ''}
+        ${v.example ? `<div class="sub" style="font-style:italic">${esc(v.example)}</div>` : ''}${v.synonyms?.length ? `<div><b>同義：</b>${esc(v.synonyms.join(', '))}</div>` : ''}</div>
+    </div></div>
+    <div class="rate"><button class="r1" data-r="1">😵 不熟 <kbd>1</kbd></button><button class="r2" data-r="2">🤔 有印象 <kbd>2</kbd></button><button class="r3" data-r="3">😎 熟練 <kbd>3</kbd></button></div>
+    <div class="row" style="justify-content:space-between;margin-top:.8rem"><button class="btn line sm" id="sPrev" ${di === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-left"></i>上一張</button><button class="btn line sm" id="sNext" ${di === deck.length - 1 ? 'disabled' : ''}>下一張<i class="fa-solid fa-arrow-right"></i></button></div>
+    <p class="kbd">鍵盤：<kbd>空白</kbd> 翻面　<kbd>←</kbd><kbd>→</kbd> 切換　<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 評分</p></div>`;
+  $('fc').onclick = flipCard;
+  $('sPrev').onclick = () => moveCard(-1); $('sNext').onclick = () => moveCard(1);
+  $('sShuffle').onclick = () => { deck.sort(() => Math.random() - .5); di = 0; dflip = false; renderStudy(); toast('已洗牌'); };
+  $('sWeak').onclick = () => { const w = myVocab.filter(v => v.level <= 1); if (!w.length) return toast('沒有不熟的單字，太厲害了！'); deck = w; di = 0; dflip = false; renderStudy(); };
+  $('vStudyWrap').querySelectorAll('[data-r]').forEach(b => b.onclick = () => rateCard(Number(b.dataset.r)));
+}
+function flipCard() { dflip = !dflip; $('fc').classList.toggle('flip', dflip); }
+function moveCard(d) { const n = di + d; if (n < 0 || n >= deck.length) return; di = n; dflip = false; renderStudy(); }
+function rateCard(l) {
+  const v = deck[di]; v.level = l; v.reviews = (v.reviews || 0) + 1; v._rated = true;
+  saveVocab(); renderVocabStatsOnly();
+  if (di < deck.length - 1) { di++; dflip = false; renderStudy(); }
+  else { deck.forEach(x => delete x._rated); $('vStudyWrap').innerHTML = `<div class="empty card study"><i class="fa-solid fa-trophy" style="color:var(--yellow)"></i><b>本輪完成！</b><br>熟練 ${deck.filter(x => x.level === 3).length}・有印象 ${deck.filter(x => x.level === 2).length}・不熟 ${deck.filter(x => x.level === 1).length}<br><button class="btn" style="margin-top:1rem" onclick="deck=vocabFiltered();di=0;dflip=false;renderStudy()">再練一輪</button></div>`; renderVocab(); }
+}
+function renderVocabStatsOnly() { const m = vf.mode; vf.mode = 'list'; renderVocab(); vf.mode = m; }
+document.addEventListener('keydown', e => {
+  if (vf.mode !== 'study' || !$('vocab').classList.contains('active') || $('modal').classList.contains('show') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || !$('fc')) return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  else if (e.key === 'ArrowRight') moveCard(1); else if (e.key === 'ArrowLeft') moveCard(-1);
+  else if (['1', '2', '3'].includes(e.key)) rateCard(Number(e.key));
+});
+
+/* =========================================================
+   規格對照表與迭代紀錄
+   ========================================================= */
+const SPEC_ROWS = [
+  ['A 即時解題', '三種題型選擇（TC/SE、RC、Quant）', '題型切換按鈕，顏色對應題型標籤', 'solver'],
+  ['A 即時解題', '文字貼上＋圖片上傳', '文字框、點擊／拖曳／Ctrl+V 貼上截圖', 'solver'],
+  ['A 即時解題', '中文翻譯、答案、深度解析', 'Gemini API + JSON Schema 統一格式：答案 → 逐空解析（線索詞／句構／解析）→ 翻譯 → 單字', 'solver'],
+  ['A 即時解題', '邏輯轉折點分析', '本機「即時考點掃描」以四色標出轉折／因果／延續／否定訊號字（不需 API）', 'solver'],
+  ['A 即時解題', '自動比對 Mason 字庫、字根、同義詞', '題幹與選項即時比對 2,077 字（含字形變化），點字顯示字根、音標、例句；37 組同義詞組', 'solver'],
+  ['A 即時解題', '同義詞替換（等義填空考點）', '選項自動偵測同義配對（例：equivocal ≈ evasive）', 'solver'],
+  ['A 即時解題', '加入錯題本／收藏單字', '解析下方一鍵按鈕；可單字收藏或一鍵收藏整題', 'solver'],
+  ['B 錯題本', '依題型分類頁籤', '全部／填空／閱讀／數學頁籤，附題數', 'notebook'],
+  ['B 錯題本', '原題、正確答案、解析', '卡片顯示題目、選項、正確答案 vs 我的答案、可展開 AI 解析', 'notebook'],
+  ['B 錯題本', '個人筆記（可修改）', '多行筆記，輸入即自動儲存', 'notebook'],
+  ['B 錯題本', '需再複習／已掌握', '狀態切換＋篩選＋掌握率統計', 'notebook'],
+  ['B 錯題本', '刪除／編輯錯題', '編輯視窗（題型、題目、選項、答案）、刪除確認；另可手動新增、匯出／匯入備份、練習模式遮答案', 'notebook'],
+  ['C 單字書', '單字、音標、字根、中英釋義、例句、同義詞', '單字卡完整欄位（自動從 Mason 字庫補齊）', 'vocab'],
+  ['C 單字書', '遮蓋／翻牌模式', '列表預設遮蓋中文（點擊顯示）；翻牌記憶模式：3D 翻面、不熟／有印象／熟練評分、鍵盤操作', 'vocab'],
+  ['C 單字書', '搜尋（單字或字根）', '搜尋單字、中文、字根；另可直接查詢整個 Mason 字庫並收藏', 'vocab'],
+  ['C 單字書', '依收藏時間或熟練度排序', '新→舊、舊→新、熟練度低→高／高→低、A→Z；熟練度篩選', 'vocab'],
+  ['技術', '單一 index.html、localStorage、fetch JSON', '全部程式在 index.html；錯題／單字／Key 存 localStorage；fetch ./assets/*.json', 'about'],
+  ['設計', '學院粉＋學院藍＋芥末黃＋數學紫／綠、圓角 12px 卡片', 'CSS 變數管理色彩；填空黃、閱讀藍、數學紫、正確答案綠', 'about']
+];
+const TIMELINE = [
+  ['v1 雛形', '與 Gemini 對話描述需求，生成錯題本、單字本頁面。', '問題：解析模組只是假資料，無法真正解題。'],
+  ['v2 串接 API', '改為呼叫 Gemini API（使用者自備免費 Key），並以 JSON Schema 強制 AI 輸出固定格式。', '原因：每次問 AI 答案品質與格式不一，需要「標準化」的解析。'],
+  ['v3 解析排版', '討論並確定順序：答案 → 逐空解析（線索詞／句構／理由）→ 整題翻譯 → 單字表；加入「我的答案」盲點診斷與「加入單字書」。', '原因：學生需要的是「為什麼」，不只是答案。'],
+  ['v4 錯題管理', '錯題本加入個人筆記、「需再複習／已掌握」狀態與篩選、JSON 匯出。', '原因：AI 解析偏制式，需要學生用自己的話補充。'],
+  ['v5 字庫定位', '釐清 assets 用途：字庫不是拿來「訓練」LLM，而是前端高頻字比對與提示；把 PDF/CSV 轉成 JSON。', '問題：模型一度誤會字庫用途，把整個字庫灌進單字卡。'],
+  ['v6 依評分標準全面檢修（本版）', '逐條對照規格書修正落差：修好字庫讀取（原本巢狀 JSON 只讀到 2 筆）、清洗同義詞資料為 37 組、新增本機即時考點掃描與 SE 同義配對、錯題本題型頁籤／編輯／手動新增／匯入、單字書熟練度排序與翻牌記憶模式、示範模式、色彩改回規格書學院風配色、加入本對照頁。', '原因：老師回饋「實作與規格書對應不足、互動不夠」。']
+];
+$('specTable').innerHTML = `<thead><tr><th>模組</th><th>規格書要求</th><th>實際實作</th><th></th></tr></thead><tbody>${SPEC_ROWS.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><span class="ok">✓</span> ${esc(r[2])}</td><td>${r[3] !== 'about' ? `<button class="btn line sm" onclick="goTab('${r[3]}')">試試看</button>` : ''}</td></tr>`).join('')}</tbody>`;
+$('timeline').innerHTML = TIMELINE.map((t, i) => `<li class="${i === TIMELINE.length - 1 ? 'now' : ''}"><b>${esc(t[0])}</b><p>${esc(t[1])}</p><p class="why">${esc(t[2])}</p></li>`).join('');
+
+/* =========================================================
+   初始化
+   ========================================================= */
 (async () => {
-  $('dbstatus').innerHTML = '<span class="dot"></span>Mason 字庫載入中…';
-  const { db, tried } = await loadDb();
-  if (db) setDb(db);
-  else {
-    const saved = load('GRE_MASON_IMPORT', null), sdb = saved ? normDb(saved) : [];
-    if (sdb.length) setDb(sdb, '（使用你之前手動載入的檔案）'); else showDbWarn(tried);
-  }
-  renderVocab(); renderMistakes();
+  saveMistakes(); saveVocab(); renderMistakes(); renderVocab(); updateHint();
+  if (location.hash) goTab(location.hash.slice(1));
+  const [m, g] = await Promise.allSettled([fetchJson(CONFIG.MASON_URL), fetchJson(CONFIG.GROUPS_URL)]);
+  if (g.status === 'fulfilled') setGroups(g.value);
+  if (m.status === 'fulfilled') setMason(m.value); else updateDbStatus();
+  liveScan();
 })();
 </script>
 </body>

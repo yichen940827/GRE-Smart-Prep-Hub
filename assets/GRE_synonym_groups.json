@@ -1,0 +1,395 @@
+{
+ "description": "由 csv_synonyms_data 196 筆原始資料人工清洗、修正拼字後整理出的 GRE 同義詞組（六字真言／等義填空用）",
+ "source": "GRE_Mason_Full_Database.json > csv_synonyms_data",
+ "total_groups": 37,
+ "groups": [
+  {
+   "id": 1,
+   "meaning_zh": "異常的、偏離常態",
+   "words": [
+    "anomaly",
+    "anomalous",
+    "deviance",
+    "deviant",
+    "aberration",
+    "aberrant",
+    "heteroclite",
+    "preternatural",
+    "abnormal"
+   ]
+  },
+  {
+   "id": 2,
+   "meaning_zh": "安撫、平息怒氣",
+   "words": [
+    "assuage",
+    "soothe",
+    "placate",
+    "propitiate",
+    "appease",
+    "pacify",
+    "mollify",
+    "conciliate"
+   ]
+  },
+  {
+   "id": 3,
+   "meaning_zh": "含糊其辭、模稜兩可",
+   "words": [
+    "equivocal",
+    "equivocate",
+    "evasive",
+    "ambiguous",
+    "waffling"
+   ]
+  },
+  {
+   "id": 4,
+   "meaning_zh": "公正無私",
+   "words": [
+    "disinterested",
+    "impartial",
+    "unbiased"
+   ]
+  },
+  {
+   "id": 5,
+   "meaning_zh": "平靜的",
+   "words": [
+    "tranquil",
+    "placid",
+    "serene"
+   ]
+  },
+  {
+   "id": 6,
+   "meaning_zh": "擾亂、使混亂",
+   "words": [
+    "disturb",
+    "perturb"
+   ]
+  },
+  {
+   "id": 7,
+   "meaning_zh": "逃避、規避",
+   "words": [
+    "evade",
+    "elude",
+    "elusive",
+    "circumvent",
+    "sidestep",
+    "eschew"
+   ]
+  },
+  {
+   "id": 8,
+   "meaning_zh": "頑固、不服管教",
+   "words": [
+    "recalcitrant",
+    "intransigent",
+    "contumacious",
+    "intractable",
+    "refractory"
+   ]
+  },
+  {
+   "id": 9,
+   "meaning_zh": "想睡的、遲緩的",
+   "words": [
+    "somnolent",
+    "soporific",
+    "lethargic",
+    "sluggish"
+   ]
+  },
+  {
+   "id": 10,
+   "meaning_zh": "譴責、嚴厲批評",
+   "words": [
+    "denounce",
+    "denunciate",
+    "indict",
+    "revile",
+    "lambaste",
+    "castigate",
+    "chastise",
+    "censure",
+    "condemn"
+   ]
+  },
+  {
+   "id": 11,
+   "meaning_zh": "證明無罪、開脫",
+   "words": [
+    "vindicate",
+    "exculpate",
+    "exonerate"
+   ]
+  },
+  {
+   "id": 12,
+   "meaning_zh": "可互換的",
+   "words": [
+    "fungible",
+    "interchangeable"
+   ]
+  },
+  {
+   "id": 13,
+   "meaning_zh": "驅散、消除",
+   "words": [
+    "dispel",
+    "dismiss",
+    "dissipate",
+    "disperse",
+    "eliminate"
+   ]
+  },
+  {
+   "id": 14,
+   "meaning_zh": "察覺、辨識",
+   "words": [
+    "perceive",
+    "discern",
+    "recognize"
+   ]
+  },
+  {
+   "id": 15,
+   "meaning_zh": "承認、讓步",
+   "words": [
+    "acknowledge",
+    "admit",
+    "concede",
+    "confess",
+    "avow"
+   ]
+  },
+  {
+   "id": 16,
+   "meaning_zh": "證實、確認",
+   "words": [
+    "confirm",
+    "verify",
+    "affirm",
+    "corroborate"
+   ]
+  },
+  {
+   "id": 17,
+   "meaning_zh": "引人入勝的",
+   "words": [
+    "compelling",
+    "riveting",
+    "engrossing",
+    "enthralling",
+    "appealing",
+    "attractive"
+   ]
+  },
+  {
+   "id": 18,
+   "meaning_zh": "必要的、極重要的",
+   "words": [
+    "imperative",
+    "crucial",
+    "vital",
+    "requisite",
+    "integral",
+    "essential",
+    "mandatory",
+    "compulsory",
+    "indispensable",
+    "obligatory",
+    "paramount"
+   ]
+  },
+  {
+   "id": 19,
+   "meaning_zh": "天生地、本能地",
+   "words": [
+    "instinctively",
+    "intuitively",
+    "innately",
+    "inherently"
+   ]
+  },
+  {
+   "id": 20,
+   "meaning_zh": "卑鄙、骯髒的",
+   "words": [
+    "sleazy",
+    "sordid"
+   ]
+  },
+  {
+   "id": 21,
+   "meaning_zh": "特立獨行者",
+   "words": [
+    "maverick",
+    "individualist",
+    "eccentric"
+   ]
+  },
+  {
+   "id": 22,
+   "meaning_zh": "取代",
+   "words": [
+    "supersede",
+    "supplant",
+    "replace"
+   ]
+  },
+  {
+   "id": 23,
+   "meaning_zh": "不情願的",
+   "words": [
+    "loath",
+    "unwilling",
+    "reluctant",
+    "disinclined"
+   ]
+  },
+  {
+   "id": 24,
+   "meaning_zh": "有害、令人厭惡的",
+   "words": [
+    "noisome",
+    "injurious",
+    "offensive",
+    "disgusting"
+   ]
+  },
+  {
+   "id": 25,
+   "meaning_zh": "取決於",
+   "words": [
+    "dependent",
+    "contingent"
+   ]
+  },
+  {
+   "id": 26,
+   "meaning_zh": "警惕、懷疑的",
+   "words": [
+    "wary",
+    "suspicious"
+   ]
+  },
+  {
+   "id": 27,
+   "meaning_zh": "宣稱、斷言",
+   "words": [
+    "profess",
+    "claim",
+    "proclaim",
+    "declare",
+    "assert"
+   ]
+  },
+  {
+   "id": 28,
+   "meaning_zh": "粗魯無禮的",
+   "words": [
+    "rude",
+    "churlish",
+    "discourteous"
+   ]
+  },
+  {
+   "id": 29,
+   "meaning_zh": "華而不實、似是而非",
+   "words": [
+    "meretricious",
+    "spurious",
+    "specious"
+   ]
+  },
+  {
+   "id": 30,
+   "meaning_zh": "明顯的",
+   "words": [
+    "manifest",
+    "obvious",
+    "apparent",
+    "conspicuous",
+    "evident",
+    "self-evident"
+   ]
+  },
+  {
+   "id": 31,
+   "meaning_zh": "過時的",
+   "words": [
+    "archaic",
+    "obsolete",
+    "obsolescent",
+    "antiquated",
+    "antediluvian"
+   ]
+  },
+  {
+   "id": 32,
+   "meaning_zh": "曲折迂迴的",
+   "words": [
+    "tortuous",
+    "circuitous",
+    "convoluted"
+   ]
+  },
+  {
+   "id": 33,
+   "meaning_zh": "傲慢自大的",
+   "words": [
+    "arrogant",
+    "imperious",
+    "haughty",
+    "conceited"
+   ]
+  },
+  {
+   "id": 34,
+   "meaning_zh": "初期的、未發展的",
+   "words": [
+    "rudimentary",
+    "embryonic",
+    "incipient",
+    "nascent"
+   ]
+  },
+  {
+   "id": 35,
+   "meaning_zh": "普遍、無所不在的",
+   "words": [
+    "pervasive",
+    "prevalent",
+    "widespread",
+    "universal",
+    "omnipresent",
+    "rife",
+    "ubiquitous"
+   ]
+  },
+  {
+   "id": 36,
+   "meaning_zh": "幾乎不（隱性否定）",
+   "words": [
+    "barely",
+    "scarcely",
+    "hardly"
+   ]
+  },
+  {
+   "id": 37,
+   "meaning_zh": "不誠實、虛偽的",
+   "words": [
+    "mendacious",
+    "dishonest",
+    "dissembling",
+    "insincere",
+    "disingenuous",
+    "hypocritical"
+   ]
+  }
+ ]
+}
